@@ -1,0 +1,51 @@
+[project]
+name = "brokerage-assistant"
+version = "0.1.0"
+description = "Retrieval-Augmented Assistant for brokerage trading rules, margin/F&O policy, and account terms - grounded, cited, and abstains when unsupported."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "langchain>=0.3,<0.4",
+    "langchain-google-genai>=2.0,<3.0",
+    "langchain-community>=0.3,<0.4",
+    "chromadb>=0.5,<0.6",
+    "sentence-transformers>=3.0,<4.0",
+    "rank-bm25>=0.2,<0.3",
+    "pydantic>=2.7,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "python-dotenv>=1.0,<2.0",
+    "ragas>=0.2,<0.3",
+    "typer>=0.12,<0.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "ruff>=0.6,<0.7",
+    "black>=24.0,<25.0",
+]
+ui = [
+    "streamlit>=1.38,<2.0",
+]
+
+[project.scripts]
+brokerage-assistant = "brokerage_assistant.cli:app"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
