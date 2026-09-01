@@ -14,3 +14,6 @@ Equity cash, F&O, and currency derivatives are separate tradeable segments; each
 
 ## Clause ACT-02.3 — Segment Enablement Cooling Period
 A segment activated after the initial account opening becomes tradeable only after a 1 trading day cooling period, to allow risk and margin systems to register the change.
+
+## Clause ACT-02.4 — Segment Suspension for Non-Use
+A segment with no order activity for 6 consecutive months may be automatically suspended; suspension under this clause does not require the account itself to be dormant under ACT-06, and the segment can be re-enabled on client request without a fresh KYC cycle.

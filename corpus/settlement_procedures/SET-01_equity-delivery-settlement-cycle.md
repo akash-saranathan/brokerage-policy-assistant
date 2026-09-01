@@ -16,4 +16,4 @@ Net delivery and payment obligations for each client are determined at the end o
 Once securities and funds move on T+1, the settlement is final; any dispute over trade execution must be raised before the T+1 settlement cutoff of 10:00 AM.
 
 ## Clause SET-01.4 — Holiday Adjustment
-If T+1 falls on an exchange holiday, settlement rolls to the next trading day, and all downstream obligations (pay-in, pay-out) shift by the same number of days.
+If T+1 falls on an exchange holiday, settlement rolls to the next trading day, and all downstream obligations (pay-in, pay-out) shift by the same number of days. The exchange publishes its holiday calendar in advance so members can anticipate settlement date shifts.

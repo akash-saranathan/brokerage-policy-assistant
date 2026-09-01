@@ -14,3 +14,6 @@ A bulk deal is any transaction, or series of transactions, by a single client in
 
 ## Clause RB-05.3 — Disclosure Timeline
 Members must report block and bulk deals to Meridian Exchange by 6:00 PM on the day of execution. The exchange publishes bulk and block deal data on its public disclosure feed by the start of the next trading session.
+
+## Clause RB-05.4 — Client Confidentiality Before Disclosure
+Until the exchange publishes the disclosure feed under RB-05.3, Northbridge Securities does not reveal the identity of a client behind a block or bulk deal to any party other than the exchange and applicable regulators.

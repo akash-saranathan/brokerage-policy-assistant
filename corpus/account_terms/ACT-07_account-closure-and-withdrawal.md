@@ -16,4 +16,4 @@ Any remaining credit balance is paid out to the client's registered bank account
 Closing an account automatically revokes any active Power of Attorney (ACT-03) on file; no further transfers may be executed under a revoked PoA after the closure date.
 
 ## Clause ACT-07.4 — Record Retention
-Northbridge Securities retains transaction and KYC records for a closed account for a minimum of 8 years from the date of closure, for regulatory and audit purposes.
+Northbridge Securities retains transaction and KYC records for a closed account for a minimum of 8 years from the date of closure, for regulatory and audit purposes. Records are retained even if the client subsequently opens a new account under the same identity.

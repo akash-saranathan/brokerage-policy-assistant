@@ -16,4 +16,4 @@ Deposits made via the online payment gateway (card or third-party wallet) attrac
 Standard withdrawals to the client's registered bank account under SET-04 carry no charge; an expedited same-day withdrawal, where offered, attracts a flat charge of 25 currency units.
 
 ## Clause FEE-07.4 — Failed Transfer Charge
-A charge of 10 currency units applies if a withdrawal fails due to incorrect or outdated bank account details on file, to cover the reprocessing cost.
+A charge of 10 currency units applies if a withdrawal fails due to incorrect or outdated bank account details on file, to cover the reprocessing cost. The client must update their registered bank details in the account profile before a retry of the withdrawal is attempted.

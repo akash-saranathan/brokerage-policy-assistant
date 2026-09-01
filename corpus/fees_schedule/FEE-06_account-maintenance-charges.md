@@ -14,3 +14,6 @@ An additional inactivity surcharge of 100 currency units per year applies to acc
 
 ## Clause FEE-06.3 — Waiver for Zero-Balance Accounts
 The annual maintenance charge is waived for any account that has held zero securities and zero credit balance for the entire billing year.
+
+## Clause FEE-06.4 — Billing on Closure
+If an account is closed under ACT-07 partway through the billing year, the annual maintenance charge is prorated to the number of months the account was active and deducted from the final balance before payout. Any unpaid prorated charge is settled before the closure request is processed.

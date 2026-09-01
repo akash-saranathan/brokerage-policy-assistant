@@ -14,3 +14,6 @@ A client may mark an order Good-Till-Date with an expiry of up to 30 calendar da
 
 ## Clause RB-07.3 — No Good-Till-Cancelled Orders
 Meridian Exchange does not support open-ended Good-Till-Cancelled orders. Any order requiring validity beyond 30 calendar days must be re-entered as a new GTD order after expiry.
+
+## Clause RB-07.4 — GTD Orders and Corporate Actions
+A resting GTD order is automatically cancelled, rather than price-adjusted, if the underlying security undergoes a corporate action under SET-07 before the order fills; the client must re-enter the order at an adjusted price if still desired.

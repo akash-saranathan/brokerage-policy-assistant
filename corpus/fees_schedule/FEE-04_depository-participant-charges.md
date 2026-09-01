@@ -14,3 +14,6 @@ No DP charge applies when securities are credited into the client's demat accoun
 
 ## Clause FEE-04.3 — Off-Market Transfer Charge
 An off-market transfer of securities (not arising from an on-exchange trade) attracts a separate DP charge of 25 currency units per scrip, per transfer instruction.
+
+## Clause FEE-04.4 — Pledge and Unpledge Charges
+Pledging securities as collateral for margin purposes attracts a DP charge of 10 currency units per scrip, per pledge instruction; unpledging is charged at the same rate per scrip, per unpledge instruction.

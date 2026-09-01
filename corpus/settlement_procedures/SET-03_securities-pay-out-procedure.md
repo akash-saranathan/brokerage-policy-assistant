@@ -14,3 +14,6 @@ Northbridge Securities credits purchased securities directly to the client's own
 
 ## Clause SET-03.3 — Unlinked Demat Accounts
 If a client has not linked a demat account at the time of purchase, purchased securities are held in the broker's pool account for a maximum of 5 trading days, after which the position may be liquidated if the account remains unlinked.
+
+## Clause SET-03.4 — Payout Failure Notification
+If a securities payout cannot be completed due to a client-side issue (e.g. a frozen or invalid demat account), Northbridge Securities notifies the client within 1 trading day and holds the securities in the pool account under SET-03.3 until resolved.

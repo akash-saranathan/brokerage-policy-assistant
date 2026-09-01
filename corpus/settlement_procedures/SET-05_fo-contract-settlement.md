@@ -16,4 +16,4 @@ Stock futures and stock options that are in-the-money at expiry are physically s
 The final settlement price for expiring contracts is the closing price of the underlying on the expiry date, computed per RB-02.3.
 
 ## Clause SET-05.4 — Settlement Timing
-Final settlement obligations (cash or physical) for expiring F&O contracts are completed on T+1 following the expiry date, in line with the standard settlement cycle under SET-01.
+Final settlement obligations (cash or physical) for expiring F&O contracts are completed on T+1 following the expiry date, in line with the standard settlement cycle under SET-01. Physical delivery obligations under SET-05.2 follow the same pay-in and pay-out mechanics defined in SET-02 and SET-03 for equity delivery trades.

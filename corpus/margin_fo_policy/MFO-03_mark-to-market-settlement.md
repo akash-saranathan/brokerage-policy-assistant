@@ -14,3 +14,6 @@ Net MTM losses are debited from, and net MTM gains credited to, the client's led
 
 ## Clause MFO-03.3 — Failure to Meet MTM Obligation
 If a client's ledger balance is insufficient to cover an MTM debit, Northbridge Securities may close out sufficient open positions to recover the shortfall, after issuing a margin call per MFO-04.
+
+## Clause MFO-03.4 — MTM on Expiry Day
+On a contract's expiry day, the final MTM settlement uses the final settlement price defined in SET-05.3 rather than the daily settlement price, and is processed together with physical or cash settlement under SET-05.

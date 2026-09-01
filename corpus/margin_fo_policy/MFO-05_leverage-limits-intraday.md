@@ -16,4 +16,4 @@ Combined intraday leverage across all F&O positions may not exceed 5 times the c
 Any intraday position availing the reduced margin under MFO-05.1 that is not manually closed by 3:20 PM is automatically squared off by the system between 3:20 PM and 3:30 PM.
 
 ## Clause MFO-05.4 — Auto Square-Off Charge
-A flat fee of 50 currency units per contract applies to any position closed via auto square-off under MFO-05.3.
+A flat fee of 50 currency units per contract applies to any position closed via auto square-off under MFO-05.3, in addition to the standard brokerage charged under the applicable fee schedule.

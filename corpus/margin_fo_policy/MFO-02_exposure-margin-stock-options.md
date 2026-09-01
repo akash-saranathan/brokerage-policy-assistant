@@ -14,3 +14,6 @@ Exposure margin for short stock options is charged at the higher of 5% of the no
 
 ## Clause MFO-02.3 — Long Option Positions Exempt
 Exposure margin does not apply to long (bought) option positions, since the maximum loss on a long option is limited to the premium paid, which is collected upfront.
+
+## Clause MFO-02.4 — Recomputation on Position Change
+Exposure margin is recomputed in real time whenever a client's short option position changes in quantity, and at minimum once daily at the start of each trading session using the previous close's volatility figures.

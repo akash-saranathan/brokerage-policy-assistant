@@ -14,3 +14,6 @@ Orders may be cancelled at any point during the normal trading session up to 5 m
 
 ## Clause RB-04.3 — No Cancellation During Price Discovery
 Orders entered during the pre-open session cannot be modified or cancelled during the final minute of that session, which is reserved for order matching and price discovery.
+
+## Clause RB-04.4 — Bulk Cancellation on Risk Event
+Meridian Exchange or Northbridge Securities' risk system may cancel all of a client's resting orders in a security without prior notice if a circuit breaker (RB-03) or trading halt (RB-06) is triggered for that security.

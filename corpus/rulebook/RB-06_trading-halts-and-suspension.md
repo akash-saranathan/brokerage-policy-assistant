@@ -14,3 +14,6 @@ Except in cases of urgent regulatory action, the exchange provides at least 2 tr
 
 ## Clause RB-06.3 — Reinstatement Conditions
 A suspended security is reinstated only after the issuer satisfies the exchange's stated conditions (e.g. filing overdue disclosures, resolving the investigation) and the exchange publishes a reinstatement notice at least 1 trading day before trading resumes.
+
+## Clause RB-06.4 — Open Positions During Suspension
+Open positions in a suspended security remain on the client's books and continue to accrue margin and MTM obligations under MFO-03 for as long as the security remains listed, even though no trading is possible.

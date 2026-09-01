@@ -13,7 +13,7 @@ A trading account with no client-initiated order activity for 12 consecutive mon
 A dormant account cannot place new orders until reactivated; existing open positions remain subject to margin and MTM obligations even while dormant.
 
 ## Clause ACT-06.3 — Reactivation Process
-Reactivation requires the client to submit a fresh KYC re-verification (updated address and identity proof) and a signed reactivation request; reactivation is completed within 3 trading days of receiving complete documents.
+Reactivation requires the client to submit a fresh KYC re-verification (updated address and identity proof) and a signed reactivation request; reactivation is completed within 3 trading days of receiving complete documents. Segment enablement lost during dormancy (ACT-02) must be re-requested separately after reactivation.
 
 ## Clause ACT-06.4 — Inactivity Charge
 An account maintenance charge under FEE-06 applies from the date an account is marked dormant, in addition to any standard account maintenance charges already in effect.
