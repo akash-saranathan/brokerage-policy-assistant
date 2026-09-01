@@ -1,0 +1,32 @@
+# Externalized pipeline configuration (NFR-04). Nothing in this file's scope
+# should ever be hard-coded inline in src/brokerage_assistant.
+
+corpus:
+  path: corpus
+
+chunking:
+  # Clause-based strategy (see src/brokerage_assistant/ingestion/chunking.py
+  # for the full rationale). max_chunk_words is the fallback split threshold
+  # for a clause that exceeds it - not the primary chunk size, since chunks
+  # are clause-bounded by default.
+  strategy: clause
+  max_chunk_words: 220
+
+embedding:
+  # See docs/embedding-selection.md for the MTEB-informed rationale.
+  model_name: BAAI/bge-small-en-v1.5
+  dimensions: 384
+
+vector_store:
+  backend: chroma
+  persist_directory: data/chroma
+  collection_name: brokerage_corpus
+
+# Populated in Phase 2 (retrieval) - present here so the file is the single
+# externalization point from the start, per NFR-04.
+retrieval:
+  top_k: 5
+  bm25_top_k: 20
+  semantic_top_k: 20
+  rrf_k: 60
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
