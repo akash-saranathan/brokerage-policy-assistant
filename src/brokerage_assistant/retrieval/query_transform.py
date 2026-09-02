@@ -15,12 +15,16 @@ not handling ambiguity the rule-based path can't recognize.
 from __future__ import annotations
 
 import json
+import logging
 import re
+import time
 
 from brokerage_assistant.config.loader import QueryTransformConfig
 from brokerage_assistant.llm.gemini_client import generate_text
 from brokerage_assistant.llm.json_utils import strip_code_fence
 from brokerage_assistant.llm.retry import GeminiCallFailed, call_with_retry
+
+logger = logging.getLogger("brokerage_assistant.retrieval.query_transform")
 
 _SPLIT_RE = re.compile(r"\s+(?:and also|as well as|and)\s+|\s*;\s*", re.IGNORECASE)
 
@@ -98,11 +102,18 @@ def transform_query_fallback(query: str) -> list[str]:
 
 def transform_query(query: str, config: QueryTransformConfig) -> list[str]:
     """Transform a query for retrieval (AC-07): Gemini first, local fallback on failure (NFR-05)."""
+    start = time.perf_counter()
     try:
-        return call_with_retry(
+        result = call_with_retry(
             lambda: transform_query_via_llm(query, config.model_name, config.timeout_seconds),
             max_retries=config.max_retries,
             backoff_seconds=config.backoff_seconds,
         )
+        logger.info("query-transform call completed in %.0fms", (time.perf_counter() - start) * 1000)
+        return result
     except GeminiCallFailed:
+        logger.info(
+            "query-transform call failed after %.0fms, using local fallback",
+            (time.perf_counter() - start) * 1000,
+        )
         return transform_query_fallback(query)

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 
 from pydantic import ValidationError
 
@@ -88,13 +89,23 @@ def _parse_llm_response(raw: str, retrieved: list[Chunk]) -> GroundedAnswer:
 
 
 def generate_answer(
-    query: str, pipeline: RetrievalPipeline, config: AppConfig | None = None
+    query: str,
+    pipeline: RetrievalPipeline,
+    config: AppConfig | None = None,
+    retrieved: list[tuple[Chunk, float]] | None = None,
 ) -> GroundedAnswer:
-    """Answer one user question end-to-end, grounded in the corpus (AC-02, AC-05, AC-06)."""
+    """Answer one user question end-to-end, grounded in the corpus (AC-02, AC-05, AC-06).
+
+    retrieved: pre-computed (chunk, score) pairs, as returned by
+    pipeline.retrieve_with_scores(). Callers that already ran retrieval for
+    the same query (e.g. eval/run_eval.py, which also needs the retrieved
+    contexts for RAGAS) can pass it here to avoid a second, redundant
+    query-transform Gemini call. Defaults to running retrieval as normal.
+    """
     config = config or load_config()
     logger.info("step 1/4 - query received: %s", mask_pii(query))
 
-    scored = pipeline.retrieve_with_scores(query)
+    scored = retrieved if retrieved is not None else pipeline.retrieve_with_scores(query)
     if not scored:
         logger.info("step 2/4 - abstaining: retrieval returned no candidates")
         answer = _abstain()
@@ -120,6 +131,7 @@ def generate_answer(
     generation_config = config.generation
 
     logger.info("step 3/4 - calling Gemini (%s) for generation", generation_config.model_name)
+    start = time.perf_counter()
     try:
         raw = call_with_retry(
             lambda: generate_text(
@@ -128,9 +140,14 @@ def generate_answer(
             max_retries=generation_config.max_retries,
             backoff_seconds=generation_config.backoff_seconds,
         )
+        logger.info("step 3/4 - generation call completed in %.0fms", (time.perf_counter() - start) * 1000)
         answer = _parse_llm_response(raw, retrieved)
     except (GeminiCallFailed, json.JSONDecodeError, ValidationError, AttributeError) as exc:
-        logger.warning("step 3/4 - generation call failed, abstaining: %r", exc)
+        logger.warning(
+            "step 3/4 - generation call failed after %.0fms, abstaining: %r",
+            (time.perf_counter() - start) * 1000,
+            exc,
+        )
         answer = _abstain()
 
     logger.info(

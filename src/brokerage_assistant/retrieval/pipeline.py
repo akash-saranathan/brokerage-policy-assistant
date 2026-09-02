@@ -43,16 +43,25 @@ class RetrievalPipeline:
             semantic=SemanticRetriever(config),
         )
 
-    def retrieve_with_scores(self, query: str) -> list[tuple[Chunk, float]]:
+    def retrieve_with_scores(
+        self, query: str, sub_queries: list[str] | None = None
+    ) -> list[tuple[Chunk, float]]:
         """Run the full pipeline for one user query, keeping each chunk's rerank score.
 
         Used by generation (Phase 3) to gate on retrieval confidence before
         ever calling Gemini - see config.retrieval.min_rerank_score.
+
+        sub_queries: pre-computed query-transform output. Callers that already
+        have it (e.g. eval/run_eval.py's cross-run query-transform cache, since
+        transform output depends only on the question text, not which model is
+        under test) can pass it here to skip a redundant transform_query call.
+        Defaults to running query transformation as normal.
         """
         retrieval_config = self.config.retrieval
         ranked_lists: list[list[str]] = []
 
-        sub_queries = transform_query(query, self.config.query_transform)
+        if sub_queries is None:
+            sub_queries = transform_query(query, self.config.query_transform)
         logger.info("query transformed into %d sub-quer(y/ies): %r", len(sub_queries), sub_queries)
 
         for sub_query in sub_queries:
