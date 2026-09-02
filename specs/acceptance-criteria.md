@@ -81,9 +81,9 @@ Testable form of AC-01 through AC-10 (see `docs/ref-doc.md` Section 5.1 for the 
 
 ## AC-10 — Two-model comparison
 
-**Given** two candidate Gemini models (Gemini Flash and Gemini Flash-Lite as the systems under test, judged by a fixed Gemini Flash judge)
+**Given** two candidate Gemini models as the systems under test, each scored via RAGAS using a Gemini judge model
 **When** both are run against the same golden set
 **Then** their RAGAS metrics are compared side by side
-**And** a written selection rationale is committed at `docs/model-comparison.md`.
+**And** a written selection rationale is committed at `docs/model-comparison.md`, including which judge model scored each run.
 
 *Covered by:* `eval/run_eval.py`, `docs/model-comparison.md`
