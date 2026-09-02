@@ -148,3 +148,60 @@ Then, for one incoming question, `pipeline.retrieve(query)` does:
 - **Gemini-based query transformation, with a local heuristic as fallback rather than the primary path**: an LLM call adds latency and cost to every single question compared to a pure rule-based splitter, but it's the only way to actually handle ambiguity the rules weren't written to anticipate - which is what AC-07 is asking for. Keeping the rule-based logic only as a fallback (not deleting it) means NFR-05's "fail gracefully" requirement is met for free: retrieval degrades to a less-capable-but-still-working state instead of breaking entirely if Gemini is unreachable.
 - **One shared `llm/` package instead of a Gemini call embedded directly in `query_transform.py`**: `gemini_client.py` and `retry.py` don't know anything about query transformation specifically - they're generic. Phase 3 (generation) and Phase 4 (evaluation) will also need to call Gemini with retries, and building that as a shared utility now means those phases reuse it instead of each writing their own retry loop.
 - **BM25 index rebuilt in memory on every `RetrievalPipeline.build()` call, rather than persisted**: BM25Okapi is fast to build even from scratch (well under a second for ~130 chunks), so persisting it separately would add complexity (another artifact to keep in sync with the corpus) for no real performance benefit at this corpus size.
+
+---
+
+## Phase 3 — Grounded Generation
+
+### 1. What was built
+
+- `src/brokerage_assistant/schemas/answer.py` — `GroundedAnswer` and `Citation`, the structured shape every answer must take.
+- `src/brokerage_assistant/generation/prompt.py` — builds the actual prompt sent to Gemini: the four guardrail rules plus the retrieved clauses plus the user's question.
+- `src/brokerage_assistant/generation/generate.py` — `generate_answer()`, the orchestrator that ties retrieval, the confidence gate, the Gemini call, and response validation together.
+- `src/brokerage_assistant/generation/logging_utils.py` — logs every query/answer pair with obvious PII patterns masked out first.
+- `src/brokerage_assistant/llm/json_utils.py` — a small helper (`strip_code_fence`) pulled out of Phase 2's `query_transform.py` so generation reuses it instead of copy-pasting it.
+- Small additions to two Phase 2 files: `retrieval/reranker.py` gained `rerank_with_scores()` (keeps the cross-encoder score instead of discarding it), and `retrieval/pipeline.py` gained `retrieve_with_scores()` - both additive, the original `rerank()`/`retrieve()` still work exactly as before.
+- `configs/config.yaml` / `config/loader.py` — a new `generation:` section (model, timeout, retries, backoff) and one new field, `retrieval.min_rerank_score`, which is explained below.
+- `src/brokerage_assistant/cli.py` — the `query` command is no longer a stub; it actually runs a question through the whole system and prints the answer.
+- `tests/test_schemas.py`, `tests/test_generation.py` — automated tests, including one real end-to-end Gemini test that's currently skipped (see Section 5 - no API key yet).
+- `eval/samples/abstention_example.md` — a real, committed abstention example (see Section 3).
+
+### 2. Why each piece exists
+
+**Why does `GroundedAnswer` have a validator that can *reject* constructing an object, not just describe the fields?** Because "every answer must have a citation" is easy to say in a prompt and easy for a model to quietly ignore. Putting the rule inside the schema itself (via Pydantic's `model_validator`) means it's not just a request to the model anymore - if somehow a non-abstained answer with zero citations tried to get created anywhere in the code, it would fail immediately and loudly, rather than silently shipping a claim with no source.
+
+**Why gate on retrieval confidence *before* calling Gemini, instead of just asking the model to decide whether to abstain?** Two reasons. First, it's a real safety net: if retrieval itself found nothing relevant, no prompt engineering can rescue that - the model would either have to admit it can't answer (which it should always do anyway, per the prompt) or risk making something up from general knowledge, which is exactly what AC-05 forbids. Checking the top rerank score first means the system doesn't even give the model the *opportunity* to guess. Second, it's cheaper: skipping the Gemini call entirely when retrieval already signals "nothing relevant here" saves an API call and some latency on every clearly out-of-scope question.
+
+**Why validate citations against what was actually retrieved, instead of trusting whatever the model returns?** A model can hallucinate a citation just as easily as it can hallucinate an answer - it might return `{"doc_id": "MFO-99", "clause_id": "MFO-99.1"}` for a clause that doesn't exist, especially if it's under pressure to "always cite something." `_parse_llm_response()` cross-checks every returned citation's `(doc_id, clause_id)` pair against the chunks that were genuinely retrieved for this query; anything that doesn't match gets silently dropped. If *every* citation turns out fake, the answer is forced into abstention rather than being returned with an empty-but-claimed-grounded citation list. This closes a real gap: without this check, a model could satisfy the schema's "must have ≥1 citation" rule with a fabricated one.
+
+**Why three separate abstention paths instead of one?** Each guards against a different failure mode, and they can't substitute for each other: (1) empty retrieval results - the corpus genuinely has nothing on this topic; (2) low-confidence retrieval - something came back, but the reranker doesn't think it's actually relevant (e.g. the weather-and-stock-tips example in Section 3); (3) generation failure - retrieval found good context, but the Gemini call itself failed, or its response was unparseable, or every citation it gave was fake. A system that only handled (1) would still risk fabricating answers to marginally-related or badly-answered questions.
+
+### 3. How it actually works, step by step
+
+For one incoming question, `generate_answer(query, pipeline, config)` does:
+
+1. **Retrieve with scores** (`pipeline.retrieve_with_scores()`, from Phase 2) - runs the full hybrid retrieval + fusion + reranking pipeline, but keeps each result's cross-encoder score instead of discarding it.
+2. **Confidence gate** - if there are no results, or the *best* result's score is below `config.retrieval.min_rerank_score` (currently -3.0, a starting point not yet empirically tuned), the function returns an abstained `GroundedAnswer` immediately. No Gemini call happens. This is exactly what the committed `eval/samples/abstention_example.md` demonstrates: a query about weather and stock tips scored -10.31, nowhere near the -3.0 cutoff.
+3. **Build the prompt** (`prompt.py::build_prompt()`) - combines the four guardrail rules, the retrieved clauses (each labeled with its `doc_id`/`clause_id` so the model can cite them exactly), and the question into one prompt string.
+4. **Call Gemini, with retries** - `generate_text()` (Phase 2's shared client) wrapped in `call_with_retry()` (Phase 2's shared retry helper). If every attempt fails, `generate_answer()` catches `GeminiCallFailed` and abstains.
+5. **Parse and validate the response** (`_parse_llm_response()`) - expects a JSON object matching the prompt's contract; drops any citation that doesn't match a real retrieved chunk (see Section 2); if the model itself said `"abstained": true`, or if no valid citations survive, the function returns an abstained answer instead of whatever the model said.
+6. **Log it** (`logging_utils.py`) - one log line per query, with the query text run through `mask_pii()` first (masks anything shaped like a PAN, a long digit sequence, or an email address).
+
+### 4. AC / NFR / rubric coverage - pointing at the actual code
+
+| Requirement | Where it's actually satisfied |
+|---|---|
+| **AC-02** (grounded answer + ≥1 citation) | `generation/generate.py::_parse_llm_response()` builds citations only from chunks that were genuinely retrieved; `schemas/answer.py`'s validator makes ≥1 citation structurally required for any non-abstained answer. |
+| **AC-05** (abstain rather than fabricate) | Three triggers in `generate.py::generate_answer()`: empty retrieval, low rerank confidence (`config.retrieval.min_rerank_score`), and Gemini-call/parse failure. Proven by `tests/test_generation.py`'s three abstention tests, and by the real, committed `eval/samples/abstention_example.md`. |
+| **AC-06** (validated structured output) | `schemas/answer.py::GroundedAnswer` - answer, citations, applicable_clause, threshold_or_timeline, required_action, confidence, all Pydantic-validated. Proven by `tests/test_schemas.py`. |
+| **NFR-05** (retries + graceful fallback) | `generate_answer()` wraps the Gemini call in `llm/retry.py::call_with_retry()` (the same helper Phase 2 uses) and catches `GeminiCallFailed` to abstain rather than crash. Proven by `tests/test_generation.py::test_abstains_when_gemini_call_fails_after_retries` (forces failure via monkeypatch, no live call needed). |
+| **NFR-08** (logging; no answer without provenance) | `generation/logging_utils.py::log_query_and_answer()`, called at the end of every `generate_answer()` run. "No answer without provenance" is enforced structurally by the AC-02 citation validator, not just by the logging. |
+| **NFR-04** (externalized config) | `configs/config.yaml`'s new `generation:` section and `retrieval.min_rerank_score` - none of these values are hard-coded in `generate.py` or `prompt.py`. |
+| **Rubric 7.4 - Generation & Grounding (15 marks)** | Clause-level citations: `_parse_llm_response()`. Faithfulness/abstention controls + committed refusal example: `prompt.py` + `eval/samples/abstention_example.md`. Structured output: `schemas/answer.py`. |
+
+### 5. Design trade-offs, in plain terms
+
+- **A retrieval-confidence threshold that hasn't been empirically tuned yet**: -3.0 was chosen as a conservative starting point based on how `cross-encoder/ms-marco-MiniLM-L-6-v2` tends to score unrelated vs. related pairs, not from measuring it against this corpus. It's already proven itself once (correctly abstaining on the weather/stock-tips example), but the real calibration - is -3.0 too strict, too lenient, exactly right - is Phase 4's job, using RAGAS and the failure-taxonomy analysis against the golden eval set.
+- **Dropping hallucinated citations silently, rather than surfacing "the model tried to cite something fake"**: a stricter design might flag or log that specific failure mode distinctly. This version treats it the same as "the model gave no citations at all" - simpler, and the practical outcome (forced abstention) is the same either way, but it means the two situations aren't distinguishable later just from the returned answer alone (they are distinguishable in the log, though not labeled as such yet).
+- **No live-Gemini sample output committed for the "normal grounded answer" case**: per explicit instruction, no `GOOGLE_API_KEY` is configured in this environment yet. Rather than hand-write a fake "model output" to fill that evidence gap, `eval/samples/abstention_example.md` documents exactly what's missing and how to produce it for real once a key is available. The abstention example that *is* committed didn't need faking - it's a genuine run of the real code against the real persisted store.
+- **`min_rerank_score` lives on `RetrievalConfig`, not a new `GenerationConfig` field**: it's conceptually about generation's abstention behavior, but mechanically it's a property of the *retrieval* score scale (the cross-encoder's own score range), so it stays next to the other reranker settings it has to be interpreted alongside.
