@@ -45,7 +45,7 @@ class RetrievalPipeline:
         retrieval_config = self.config.retrieval
         ranked_lists: list[list[str]] = []
 
-        for sub_query in transform_query(query):
+        for sub_query in transform_query(query, self.config.query_transform):
             bm25_hits = self.bm25.search(sub_query, retrieval_config.bm25_top_k)
             semantic_hits = self.semantic.search(sub_query, retrieval_config.semantic_top_k)
             ranked_lists.append([hit.chunk.chunk_id for hit in bm25_hits])

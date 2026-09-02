@@ -1,17 +1,25 @@
-"""Local, no-LLM query transformation: decomposition + acronym expansion (AC-07).
+"""Query transformation via Gemini, with a local rule-based fallback (AC-07).
 
-Deliberately implemented without an LLM call: doing this via Gemini would
-add cost, latency, and an external-API dependency to *every* retrieval
-call, for a domain narrow and well-defined enough that a lightweight
-heuristic - splitting multi-part questions on conjunctions, and expanding
-known domain acronyms so a query using "F&O" still matches a clause that
-spells out "futures and options" - already satisfies what AC-07 asks for.
-Gemini is reserved for generation and evaluation (Phases 3-4).
+Primary path: a single Gemini call per incoming query performs genuine
+semantic rewrite/expansion/decomposition - splitting multi-part questions,
+expanding domain acronyms, and resolving ambiguity using the model's
+understanding of the question, not just conjunction-splitting.
+
+Fallback path (NFR-05): if the Gemini call fails or times out after
+retries, transformation falls back to local, rule-based decomposition
+(splitting on "and"/"as well as"/";") and a fixed acronym dictionary. This
+keeps retrieval working even when Gemini is unavailable, at the cost of
+not handling ambiguity the rule-based path can't recognize.
 """
 
 from __future__ import annotations
 
+import json
 import re
+
+from brokerage_assistant.config.loader import QueryTransformConfig
+from brokerage_assistant.llm.gemini_client import generate_text
+from brokerage_assistant.llm.retry import GeminiCallFailed, call_with_retry
 
 _SPLIT_RE = re.compile(r"\s+(?:and also|as well as|and)\s+|\s*;\s*", re.IGNORECASE)
 
@@ -35,6 +43,25 @@ _ACRONYM_RE = re.compile(
     re.IGNORECASE,
 )
 
+_LLM_PROMPT_TEMPLATE = """You are a query rewriting assistant for a brokerage rules and trading \
+policy retrieval system. The corpus covers five categories: exchange rulebook (order types, \
+trading sessions, circuit breakers), margin & F&O policy, settlement & payout procedures, \
+account-opening & trading terms, and fees & brokerage schedule.
+
+Given a user's question, rewrite it into one or more self-contained, unambiguous search queries \
+optimized for retrieval:
+- If the question has multiple distinct parts, split it into separate queries, one per part.
+- Expand abbreviations or domain jargon into their full form (e.g. "F&O" -> "futures and options", \
+"STT" -> "securities transaction tax").
+- If the question is ambiguous or a vague reference could plausibly relate to more than one of the \
+five categories above, produce one rewritten query per plausible reading, so retrieval can search \
+each.
+- Do not answer the question. Only rewrite it.
+
+Return ONLY a JSON array of strings, with no other text. Example: ["query one", "query two"]
+
+User question: {query}"""
+
 
 def expand_acronyms(query: str) -> str:
     """Append the expanded form of any known domain acronym found in the query."""
@@ -50,6 +77,42 @@ def decompose(query: str) -> list[str]:
     return parts if len(parts) > 1 else [query]
 
 
-def transform_query(query: str) -> list[str]:
-    """Full query transformation: decompose into sub-questions, then expand each (AC-07)."""
+def _strip_code_fence(text: str) -> str:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else ""
+        if text.endswith("```"):
+            text = text[:-3]
+        if text.lower().startswith("json"):
+            text = text[4:]
+    return text.strip()
+
+
+def transform_query_via_llm(query: str, model_name: str, timeout_seconds: float) -> list[str]:
+    """Single Gemini call: rewrite/expand/decompose the query. Raises on any failure
+    (network, timeout, or a response that isn't a valid JSON array of strings)."""
+    raw = generate_text(_LLM_PROMPT_TEMPLATE.format(query=query), model_name, timeout_seconds)
+    parsed = json.loads(_strip_code_fence(raw))
+    if not isinstance(parsed, list) or not all(isinstance(item, str) for item in parsed):
+        raise ValueError("Gemini query-transform response was not a JSON array of strings")
+    cleaned = [item.strip() for item in parsed if item.strip()]
+    if not cleaned:
+        raise ValueError("Gemini query-transform response contained no usable queries")
+    return cleaned
+
+
+def transform_query_fallback(query: str) -> list[str]:
+    """Local, no-LLM transformation: conjunction-split decomposition + acronym expansion."""
     return [expand_acronyms(part) for part in decompose(query)]
+
+
+def transform_query(query: str, config: QueryTransformConfig) -> list[str]:
+    """Transform a query for retrieval (AC-07): Gemini first, local fallback on failure (NFR-05)."""
+    try:
+        return call_with_retry(
+            lambda: transform_query_via_llm(query, config.model_name, config.timeout_seconds),
+            max_retries=config.max_retries,
+            backoff_seconds=config.backoff_seconds,
+        )
+    except GeminiCallFailed:
+        return transform_query_fallback(query)
