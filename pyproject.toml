@@ -11,6 +11,7 @@ dependencies = [
     "langchain-community>=0.3,<0.4",
     "chromadb>=0.5,<0.6",
     "sentence-transformers>=3.0,<4.0",
+    "torchvision",  # not used directly - transformers' import-time model registry pulls it in
     "rank-bm25>=0.2,<0.3",
     "pydantic>=2.7,<3.0",
     "pyyaml>=6.0,<7.0",
