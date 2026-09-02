@@ -134,10 +134,12 @@ Satisfies: AC-08, AC-09, AC-10, NFR-05, NFR-06, NFR-07 (metric groundwork), Rubr
 ### Phase 5 — Interface, Hygiene & Wrap-up
 Satisfies: NFR-02, remaining Rubric 7.6 marks, 8.1 Mandatory checklist closure.
 
+> **Note:** a lightweight Streamlit chat UI (`app/streamlit_app.py`, `make ui`) was built early, right after Phase 3 and ahead of the `GOOGLE_API_KEY` being added for Phase 4 — pulled forward purely as a manual-testing aid to eyeball grounding/citations while developing, not as this phase's formal interface deliverable. It's a thin layer over `RetrievalPipeline`/`generate_answer()`, no logic duplicated. Formal Phase 5 polish below (README, cost/latency notes, final hygiene, and any further UI work such as citation highlighting) still happens in its normal place, on schedule.
+
 1. `README.md`: single documented command to run ingestion + retrieval + eval end-to-end, using committed sample data (NFR-02).
 2. `docs/cost-latency-notes.md`: brief concept-level note on approximate cost/latency for a representative query (NFR-07) — no benchmarking required, just a documented estimate.
 3. Final secrets/config audit: confirm nothing sensitive committed, `.env.example` complete and accurate.
-4. Optional/stretch (Good-to-Have, not required for Pass/Merit floor): Streamlit UI with citation highlighting over the existing pipeline — only after all Mandatory items are committed and verified.
+4. Optional/stretch (Good-to-Have, not required for Pass/Merit floor): Streamlit UI with citation highlighting over the existing pipeline — only after all Mandatory items are committed and verified. (The manual-testing version above already exists; this step is about polishing it into the graded deliverable, e.g. citation highlighting.)
 5. Final traceability pass: grep every AC-NN/NFR-NN id across `specs/`, `docs/`, code docstrings, and `eval/golden_set.json` to confirm each has at least one concrete reference (AC-Traceability Rule) — fix any orphaned ID before calling this done. **Also delete `docs/PLAN.md`** at this point — it's a working reference, not graded evidence, and this is the explicit checklist item so it isn't forgotten in the last-mile rush.
 6. All work committed incrementally on `phase-5-hygiene` (branched off `phase-4-evaluation`). No local merge — the entire phase-1→5 chain waits for the office-laptop GitLab MR sequence (Phase 1 MR merged before Phase 2 MR opens, and so on).
 
