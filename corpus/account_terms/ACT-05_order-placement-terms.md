@@ -17,3 +17,6 @@ Clients may not permit any third party to place orders on their behalf other tha
 
 ## Clause ACT-05.4 — System Outage Handling
 In the event of a trading platform outage, clients may place orders through the designated backup channel (telephone order desk); orders placed this way are subject to the same margin and validity rules as electronic orders under RB-07.
+
+## Clause ACT-05.5 — Trading Limits by Account Type
+Individual trading accounts are subject to a maximum single-order value of 2,000,000 currency units. Corporate and institutional accounts, once verified under enhanced KYC, may place orders up to 20,000,000 currency units per order. An order exceeding the applicable limit is rejected at entry and must be split into multiple orders within the limit.

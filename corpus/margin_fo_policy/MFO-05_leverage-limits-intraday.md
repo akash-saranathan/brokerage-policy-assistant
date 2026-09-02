@@ -7,7 +7,7 @@ title: Leverage Limits for Intraday F&O Trading
 # MFO-05: Leverage Limits for Intraday F&O Trading
 
 ## Clause MFO-05.1 — Intraday Margin Benefit
-For intraday futures positions squared off before session close, Northbridge Securities offers a reduced margin requirement of 50% of the standard initial margin under MFO-01, subject to the exchange-mandated minimum floor.
+For intraday futures positions squared off before session close, Northbridge Securities offers a reduced margin requirement of 50% of the standard initial margin under MFO-01 (e.g. 6% of contract value for benchmark index futures, against a 12% standard base), subject to a separate intraday minimum floor of 5% of contract value — distinct from, and lower than, the 10% overnight floor in MFO-01.4.
 
 ## Clause MFO-05.2 — Maximum Intraday Leverage
 Combined intraday leverage across all F&O positions may not exceed 5 times the client's available margin balance, regardless of the per-position discount in MFO-05.1.

@@ -16,4 +16,4 @@ An additional volatility add-on margin of up to 3% of contract value applies whe
 Initial margin is computed on the full notional contract value (lot size multiplied by the futures price), not on the premium or the client's invested capital.
 
 ## Clause MFO-01.4 — Minimum Margin Floor
-Regardless of volatility conditions, initial margin for index futures never falls below 10% of contract value, matching the exchange-mandated floor. This floor applies even during periods of unusually low measured volatility, and is reviewed periodically by Meridian Exchange's risk committee.
+Regardless of volatility conditions, initial margin for overnight (non-intraday) index futures positions never falls below 10% of contract value, matching the exchange-mandated floor. This floor applies even during periods of unusually low measured volatility, and is reviewed periodically by Meridian Exchange's risk committee. The reduced intraday floor is set separately under MFO-05.1.

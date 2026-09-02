@@ -10,7 +10,7 @@ title: Account Closure and Fund Withdrawal Terms
 An account may be closed on client request provided there are no open positions, no pending settlement obligations, and no unresolved margin shortfall (MFO-04) at the time of the request.
 
 ## Clause ACT-07.2 — Final Balance Payout
-Any remaining credit balance is paid out to the client's registered bank account within 5 trading days of closure, per the standard payout mechanism under SET-04.
+Any remaining credit balance is paid out to the client's registered bank account within 5 trading days of closure, per the closure-specific payout timeline under SET-04.5.
 
 ## Clause ACT-07.3 — PoA Revocation on Closure
 Closing an account automatically revokes any active Power of Attorney (ACT-03) on file; no further transfers may be executed under a revoked PoA after the closure date.

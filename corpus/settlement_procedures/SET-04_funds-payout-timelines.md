@@ -17,3 +17,6 @@ A client may request an on-demand withdrawal of any available (non-margin-pledge
 
 ## Clause SET-04.4 — Withholding for Open Obligations
 Northbridge Securities may withhold payout of an amount equal to any margin shortfall (see MFO-04) or unresolved dispute amount until the obligation is cleared.
+
+## Clause SET-04.5 — Account Closure Payout
+Where a payout arises from account closure (see ACT-07.2), the final balance is paid out within 5 trading days of the closure request being accepted, rather than the faster T+2 or on-demand timelines in SET-04.1 and SET-04.3, to allow time for final reconciliation of all closed obligations.

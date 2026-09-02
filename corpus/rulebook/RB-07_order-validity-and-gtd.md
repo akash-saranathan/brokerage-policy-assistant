@@ -7,7 +7,7 @@ title: Good-Till-Date and Order Validity Rules
 # RB-07: Good-Till-Date and Order Validity Rules
 
 ## Clause RB-07.1 — Day Order Default
-Unless otherwise specified, all orders are treated as Day orders and expire automatically, unfilled, at the close of the trading session in which they were placed.
+Unless otherwise specified, all orders are treated as Day orders and expire automatically, unfilled, at the close of the trading session in which they were placed (3:30 PM, per RB-02.2).
 
 ## Clause RB-07.2 — Good-Till-Date (GTD) Maximum Validity
 A client may mark an order Good-Till-Date with an expiry of up to 30 calendar days from entry. The order remains active across trading sessions until filled, cancelled, or the GTD expiry is reached.
