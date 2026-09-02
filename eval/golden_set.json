@@ -1,0 +1,242 @@
+[
+  {
+    "id": "Q01",
+    "category": "rulebook",
+    "query_type": "simple",
+    "question": "What time does the pre-open trading session run?",
+    "reference": "The pre-open session runs from 9:00 AM to 9:15 AM, immediately before normal trading begins.",
+    "expected_context": [{"doc_id": "RB-02", "clause_id": "RB-02.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q02",
+    "category": "rulebook",
+    "query_type": "simple",
+    "question": "What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?",
+    "reference": "Any unfilled portion of an IOC order is cancelled automatically rather than resting in the order book.",
+    "expected_context": [{"doc_id": "RB-01", "clause_id": "RB-01.4"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q03",
+    "category": "rulebook",
+    "query_type": "multi_part",
+    "question": "What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?",
+    "reference": "A GTD order can be marked valid for up to 30 calendar days from entry. If the underlying security undergoes a corporate action before the order fills, the resting GTD order is automatically cancelled (not price-adjusted), and the client must re-enter the order at an adjusted price if still desired.",
+    "expected_context": [
+      {"doc_id": "RB-07", "clause_id": "RB-07.2"},
+      {"doc_id": "RB-07", "clause_id": "RB-07.4"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q04",
+    "category": "rulebook",
+    "query_type": "ambiguous",
+    "question": "What are the limits on my trading activity?",
+    "reference": "Several distinct limits apply: security-level price bands of 5%, 10%, or 20% above/below the previous close depending on liquidity/volatility classification (orders outside the band are rejected); a maximum combined intraday leverage of 5 times the client's available margin balance across all F&O positions; and a maximum single-order value of 2,000,000 currency units for individual accounts (20,000,000 for verified corporate/institutional accounts).",
+    "expected_context": [
+      {"doc_id": "RB-03", "clause_id": "RB-03.1"},
+      {"doc_id": "MFO-05", "clause_id": "MFO-05.2"},
+      {"doc_id": "ACT-05", "clause_id": "ACT-05.5"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q05",
+    "category": "rulebook",
+    "query_type": "simple",
+    "question": "What is the minimum trade value for a transaction to be classified as a block deal?",
+    "reference": "A trade is classified as a block deal when its value is at least 5,000,000 currency units and it is executed through the separate block deal window in the first 30 minutes of the trading session.",
+    "expected_context": [{"doc_id": "RB-05", "clause_id": "RB-05.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q06",
+    "category": "margin_fo_policy",
+    "query_type": "simple",
+    "question": "What is the base initial margin requirement for benchmark index futures positions?",
+    "reference": "The base initial margin for benchmark index futures positions is 12% of contract value, applied when an order is placed.",
+    "expected_context": [{"doc_id": "MFO-01", "clause_id": "MFO-01.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q07",
+    "category": "margin_fo_policy",
+    "query_type": "simple",
+    "question": "How long does a client have to cure a margin shortfall after a margin call is issued?",
+    "reference": "The client has until 12:00 PM on the trading day following the margin call to bring their margin balance back to 100% of the requirement.",
+    "expected_context": [{"doc_id": "MFO-04", "clause_id": "MFO-04.2"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q08",
+    "category": "margin_fo_policy",
+    "query_type": "multi_part",
+    "question": "What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?",
+    "reference": "Intraday futures positions squared off before session close get a reduced margin of 50% of the standard initial margin (subject to a 5% of contract value floor). Separately, combined intraday leverage across all F&O positions may not exceed 5 times the client's available margin balance, regardless of that per-position discount.",
+    "expected_context": [
+      {"doc_id": "MFO-05", "clause_id": "MFO-05.1"},
+      {"doc_id": "MFO-05", "clause_id": "MFO-05.2"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q09",
+    "category": "margin_fo_policy",
+    "query_type": "simple",
+    "question": "What minimum net worth must a client maintain to write naked (uncovered) options?",
+    "reference": "Clients must maintain a minimum net worth of 500,000 currency units, verified annually, and complete a derivatives risk disclosure acknowledgment before naked option writing is permitted.",
+    "expected_context": [{"doc_id": "MFO-07", "clause_id": "MFO-07.2"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q10",
+    "category": "settlement_procedures",
+    "query_type": "simple",
+    "question": "What is the settlement cycle for equity delivery trades?",
+    "reference": "Equity delivery trades settle on a T+1 basis: securities and funds for a trade executed on day T are exchanged and finalized by the end of day T+1.",
+    "expected_context": [{"doc_id": "SET-01", "clause_id": "SET-01.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q11",
+    "category": "settlement_procedures",
+    "query_type": "simple",
+    "question": "If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?",
+    "reference": "The defaulting seller is charged the higher of the auction purchase price or 20% above the security's closing price on the auction day.",
+    "expected_context": [{"doc_id": "SET-06", "clause_id": "SET-06.3"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q12",
+    "category": "settlement_procedures",
+    "query_type": "ambiguous",
+    "question": "When do I get paid after selling my shares?",
+    "reference": "Funds owed from a net sell obligation are paid out to the client's registered bank account within 1 trading day of settlement (T+2 from the trade date under the T+1 settlement cycle).",
+    "expected_context": [{"doc_id": "SET-04", "clause_id": "SET-04.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q13",
+    "category": "settlement_procedures",
+    "query_type": "multi_part",
+    "question": "What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?",
+    "reference": "Failing to deliver by the pay-in deadline is treated as a short delivery, subject to the auction settlement procedure. Meridian Exchange conducts a buy-in auction on T+2, and the defaulting seller is charged the higher of the auction purchase price or 20% above the security's closing price on the auction day.",
+    "expected_context": [
+      {"doc_id": "SET-02", "clause_id": "SET-02.4"},
+      {"doc_id": "SET-06", "clause_id": "SET-06.2"},
+      {"doc_id": "SET-06", "clause_id": "SET-06.3"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q14",
+    "category": "account_terms",
+    "query_type": "simple",
+    "question": "What identity documents are mandatory to open a trading account?",
+    "reference": "A government-issued photo identity document and a proof of address dated within the last 3 months are mandatory before an account can be opened.",
+    "expected_context": [{"doc_id": "ACT-01", "clause_id": "ACT-01.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q15",
+    "category": "account_terms",
+    "query_type": "simple",
+    "question": "After how many months of no order activity is a trading account marked dormant?",
+    "reference": "A trading account with no client-initiated order activity for 12 consecutive months is marked dormant.",
+    "expected_context": [{"doc_id": "ACT-06", "clause_id": "ACT-06.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q16",
+    "category": "account_terms",
+    "query_type": "multi_part",
+    "question": "What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?",
+    "reference": "Reactivation requires a fresh KYC re-verification (updated address and identity proof) and a signed reactivation request, completed within 3 trading days of receiving complete documents. Reactivation does not automatically restore segment enablement lost during dormancy - that must be re-requested separately.",
+    "expected_context": [{"doc_id": "ACT-06", "clause_id": "ACT-06.3"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q17",
+    "category": "account_terms",
+    "query_type": "ambiguous",
+    "question": "Can someone else place trades on my behalf?",
+    "reference": "Clients may not permit a third party to place orders on their behalf, except through an executed Power of Attorney or a registered authorized representative on file. A PoA authorizes securities transfer for settlement pay-in, margin pledging, and client-authorized corporate action instructions, but executing one is optional - clients may instead authorize each settlement transfer manually.",
+    "expected_context": [
+      {"doc_id": "ACT-05", "clause_id": "ACT-05.3"},
+      {"doc_id": "ACT-03", "clause_id": "ACT-03.1"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q18",
+    "category": "account_terms",
+    "query_type": "abstention",
+    "question": "Can I trade international stocks like US equities through my Northbridge Securities account?",
+    "reference": "The corpus does not address international or cross-border trading. It only documents three domestic tradeable segments - equity cash, F&O, and currency derivatives - each of which must be individually enabled on the client's account.",
+    "expected_context": [],
+    "expect_abstain": true,
+    "ac_ids": ["AC-08", "AC-05", "AC-06"]
+  },
+  {
+    "id": "Q19",
+    "category": "fees_schedule",
+    "query_type": "simple",
+    "question": "What brokerage rate applies to equity delivery trades?",
+    "reference": "Equity delivery trades are charged 0.25% of trade value or 20 currency units per executed order, whichever is lower.",
+    "expected_context": [{"doc_id": "FEE-01", "clause_id": "FEE-01.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q20",
+    "category": "fees_schedule",
+    "query_type": "simple",
+    "question": "What is the Securities Transaction Tax rate on equity delivery trades?",
+    "reference": "Securities Transaction Tax on equity delivery trades is charged at 0.1% of trade value, applied to both the buy and sell leg.",
+    "expected_context": [{"doc_id": "FEE-03", "clause_id": "FEE-03.1"}],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06"]
+  },
+  {
+    "id": "Q21",
+    "category": "fees_schedule",
+    "query_type": "multi_part",
+    "question": "What is the annual account maintenance charge, and is it ever waived?",
+    "reference": "The annual demat account maintenance charge is 300 currency units, billed in the first quarter of each calendar year. It is waived for any account that has held zero securities and zero credit balance for the entire billing year.",
+    "expected_context": [
+      {"doc_id": "FEE-06", "clause_id": "FEE-06.1"},
+      {"doc_id": "FEE-06", "clause_id": "FEE-06.3"}
+    ],
+    "expect_abstain": false,
+    "ac_ids": ["AC-08", "AC-02", "AC-06", "AC-07"]
+  },
+  {
+    "id": "Q22",
+    "category": "fees_schedule",
+    "query_type": "abstention",
+    "question": "How are capital gains on my stock trading profits taxed?",
+    "reference": "The corpus does not cover income or capital gains tax treatment. It only documents transaction-level charges such as Securities Transaction Tax, stamp duty, exchange transaction charges, brokerage, and depository participant charges.",
+    "expected_context": [],
+    "expect_abstain": true,
+    "ac_ids": ["AC-08", "AC-05", "AC-06"]
+  }
+]
