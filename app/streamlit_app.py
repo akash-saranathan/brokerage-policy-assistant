@@ -7,6 +7,7 @@ and generate_answer(), both already built and tested.
 from __future__ import annotations
 
 import os
+import re
 import uuid
 
 import streamlit as st
@@ -37,13 +38,23 @@ def _init_state() -> None:
         _new_conversation()
 
 
-def _render_answer(answer: GroundedAnswer) -> None:
+def _highlight_citations(text: str, answer: GroundedAnswer) -> str:
+    """Bold any clause/doc id from the answer's citations wherever it appears in the prose."""
+    ids = {c.clause_id for c in answer.citations} | {c.doc_id for c in answer.citations}
+    if not ids:
+        return text
+    pattern = "|".join(re.escape(i) for i in sorted(ids, key=len, reverse=True))
+    return re.sub(f"({pattern})", r"**`\1`**", text)
+
+
+def _render_answer(answer: GroundedAnswer, retrieved_count: int) -> None:
     if answer.abstained:
         st.warning(answer.answer, icon="⚠️")
         st.caption("Confidence: none (abstained)")
         return
 
-    st.markdown(answer.answer)
+    st.markdown(_highlight_citations(answer.answer, answer))
+    st.caption(f"{retrieved_count} sources retrieved, {len(answer.citations)} cited")
     with st.container(border=True):
         st.markdown("**Citations:**")
         for citation in answer.citations:
@@ -57,7 +68,6 @@ def _render_answer(answer: GroundedAnswer) -> None:
             st.markdown(f"**Threshold/timeline:** {answer.threshold_or_timeline}")
         if answer.required_action:
             st.markdown(f"**Required action:** {answer.required_action}")
-        st.caption(f"Confidence: {answer.confidence}")
 
 
 def main() -> None:
@@ -75,7 +85,6 @@ def main() -> None:
                 st.rerun()
 
     st.title("Brokerage Rules & Trading Policy Assistant")
-    st.caption("Manual testing UI, pulled forward from Phase 5 - not the formal interface deliverable.")
 
     if not os.environ.get("GOOGLE_API_KEY"):
         st.error(
@@ -89,7 +98,7 @@ def main() -> None:
     for message in conversation["messages"]:
         with st.chat_message(message["role"]):
             if message["role"] == "assistant":
-                _render_answer(message["answer"])
+                _render_answer(message["answer"], message["retrieved_count"])
             else:
                 st.markdown(message["content"])
 
@@ -109,10 +118,15 @@ def main() -> None:
         with st.chat_message("assistant"):
             with st.spinner("Retrieving and generating..."):
                 answer = generate_answer(question, pipeline, config)
-            _render_answer(answer)
+            _render_answer(answer, config.retrieval.top_k)
 
         conversation["messages"].append(
-            {"role": "assistant", "content": answer.answer, "answer": answer}
+            {
+                "role": "assistant",
+                "content": answer.answer,
+                "answer": answer,
+                "retrieved_count": config.retrieval.top_k,
+            }
         )
 
 
