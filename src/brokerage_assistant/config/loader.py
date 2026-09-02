@@ -39,12 +39,20 @@ class RetrievalConfig(BaseModel):
     reranker_model: str
 
 
+class QueryTransformConfig(BaseModel):
+    model_name: str
+    timeout_seconds: float
+    max_retries: int
+    backoff_seconds: float
+
+
 class AppConfig(BaseModel):
     corpus: CorpusConfig
     chunking: ChunkingConfig
     embedding: EmbeddingConfig
     vector_store: VectorStoreConfig
     retrieval: RetrievalConfig
+    query_transform: QueryTransformConfig
 
     def resolve_path(self, relative: str) -> Path:
         """Resolve a config-relative path (e.g. corpus.path) against the project root."""

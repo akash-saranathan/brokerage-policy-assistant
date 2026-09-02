@@ -30,3 +30,12 @@ retrieval:
   semantic_top_k: 20
   rrf_k: 60
   reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+
+# Gemini-based query transformation (AC-07). See
+# src/brokerage_assistant/retrieval/query_transform.py for the fallback
+# behavior (NFR-05) when this call fails or times out.
+query_transform:
+  model_name: gemini-2.5-flash
+  timeout_seconds: 15
+  max_retries: 2
+  backoff_seconds: 1.0
