@@ -43,7 +43,7 @@ retrieval:
 # src/brokerage_assistant/retrieval/query_transform.py for the fallback
 # behavior (NFR-05) when this call fails or times out.
 query_transform:
-  model_name: gemini-3.6-flash
+  model_name: gemini-3.5-flash-lite
   timeout_seconds: 15
   max_retries: 2
   backoff_seconds: 1.0
@@ -52,7 +52,7 @@ query_transform:
 # src/brokerage_assistant/generation/generate.py for the abstention
 # fallback (NFR-05) when this call fails or times out.
 generation:
-  model_name: gemini-3.6-flash
+  model_name: gemini-3.5-flash-lite
   timeout_seconds: 20
   max_retries: 2
   backoff_seconds: 1.0
