@@ -1,0 +1,78 @@
+{
+  "What time does the pre-open trading session run?": [
+    "What time does the pre-open trading session run?"
+  ],
+  "What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?": [
+    "What happens to the unfilled portion of an Immediate-or-Cancel order in the exchange rulebook"
+  ],
+  "What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?": [
+    "What is the maximum validity period for a Good-Till-Date order in the exchange rulebook?",
+    "What happens to a resting Good-Till-Date order if the underlying security undergoes a corporate action before it fills?"
+  ],
+  "What are the limits on my trading activity?": [
+    "what are the order limits and trading limits in the exchange rulebook",
+    "what are the margin limits and exposure limits for futures and options trading",
+    "what are the position limits and trading limits for account opening and trading terms"
+  ],
+  "What is the minimum trade value for a transaction to be classified as a block deal?": [
+    "what is the minimum trade value or order size for a transaction to be classified as a block deal under exchange rulebook regulations"
+  ],
+  "What is the base initial margin requirement for benchmark index futures positions?": [
+    "what is the base initial margin requirement for benchmark index futures positions in the futures and options policy"
+  ],
+  "How long does a client have to cure a margin shortfall after a margin call is issued?": [
+    "What is the timeline or deadline for a client to cure a margin shortfall after a margin call is issued under margin and futures and options policy?"
+  ],
+  "What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?": [
+    "What is the intraday margin benefit for futures positions squared off before session close?",
+    "What is the maximum combined intraday leverage allowed across all futures and options positions?"
+  ],
+  "What minimum net worth must a client maintain to write naked (uncovered) options?": [
+    "what is the minimum net worth requirement for a client to write uncovered options in futures and options trading",
+    "what is the minimum net worth requirement for a client to write naked options according to margin and futures and options policy"
+  ],
+  "What is the settlement cycle for equity delivery trades?": [
+    "What is the settlement cycle for equity delivery trades"
+  ],
+  "If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?": [
+    "what price is a defaulting seller charged when an auction is used to source securities for delivery default"
+  ],
+  "When do I get paid after selling my shares?": [
+    "settlement cycle for selling shares equity payout timeline",
+    "funds payout schedule after selling shares"
+  ],
+  "What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?": [
+    "What is the penalty or procedure if I fail to deliver securities by the pay-in deadline?",
+    "How is the settlement price determined in the auction resulting from a short delivery of securities?"
+  ],
+  "What identity documents are mandatory to open a trading account?": [
+    "what identity documents are mandatory to open a trading account"
+  ],
+  "After how many months of no order activity is a trading account marked dormant?": [
+    "after how many months of no order activity is a trading account marked dormant account-opening and trading terms"
+  ],
+  "What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?": [
+    "what is required to reactivate a dormant account",
+    "does account reactivation restore suspended trading segments"
+  ],
+  "Can someone else place trades on my behalf?": [
+    "authorized person or power of attorney trading on behalf of account holder account-opening and trading terms",
+    "delegating trade execution to another person trading authorization terms"
+  ],
+  "Can I trade international stocks like US equities through my Northbridge Securities account?": [
+    "Can I trade international stocks like US equities through my Northbridge Securities account"
+  ],
+  "What brokerage rate applies to equity delivery trades?": [
+    "what is the brokerage rate and fee schedule for equity delivery trades"
+  ],
+  "What is the Securities Transaction Tax rate on equity delivery trades?": [
+    "What is the Securities Transaction Tax rate on equity delivery trades"
+  ],
+  "What is the annual account maintenance charge, and is it ever waived?": [
+    "what is the annual account maintenance charge",
+    "is the annual account maintenance charge ever waived"
+  ],
+  "How are capital gains on my stock trading profits taxed?": [
+    "How are capital gains on my stock trading profits taxed"
+  ]
+}
