@@ -10,8 +10,10 @@ ingest:
 query:
 	python -m brokerage_assistant.cli query "$(Q)"
 
+# NFR-02: single documented command to run the eval harness end-to-end;
+# override MODEL/JUDGE to compare a different pair of Gemini models.
 eval:
-	python eval/run_eval.py
+	python eval/run_eval.py --model $(or $(MODEL),gemini-3.5-flash-lite) --judge $(or $(JUDGE),gemini-3.1-flash-lite)
 
 # Manual-testing chat UI, pulled forward from Phase 5 (see docs/PLAN.md).
 ui:
