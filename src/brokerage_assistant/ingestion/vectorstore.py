@@ -41,3 +41,7 @@ class VectorStore:
 
     def count(self) -> int:
         return self._collection.count()
+
+    def query(self, embedding: list[float], top_k: int) -> dict:
+        """Return Chroma's raw nearest-neighbor result for a single query embedding."""
+        return self._collection.query(query_embeddings=[embedding], n_results=top_k)
