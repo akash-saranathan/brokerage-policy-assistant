@@ -13,3 +13,5 @@ def test_config_loads_and_validates() -> None:
     assert config.embedding.model_name
     assert config.vector_store.backend == "chroma"
     assert config.retrieval.top_k > 0
+    assert config.query_transform.model_name
+    assert config.query_transform.max_retries >= 0
