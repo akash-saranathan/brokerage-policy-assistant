@@ -1,4 +1,4 @@
-.PHONY: install ingest query eval test lint format
+.PHONY: install ingest query eval test lint format ui
 
 install:
 	pip install -e ".[dev]"
@@ -12,6 +12,10 @@ query:
 
 eval:
 	python eval/run_eval.py
+
+# Manual-testing chat UI, pulled forward from Phase 5 (see docs/PLAN.md).
+ui:
+	streamlit run app/streamlit_app.py
 
 test:
 	pytest
