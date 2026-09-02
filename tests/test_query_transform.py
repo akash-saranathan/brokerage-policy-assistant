@@ -11,7 +11,7 @@ from brokerage_assistant.config.loader import QueryTransformConfig
 from brokerage_assistant.retrieval import query_transform as qt
 
 _TEST_CONFIG = QueryTransformConfig(
-    model_name="gemini-2.5-flash",
+    model_name="gemini-3.6-flash",
     timeout_seconds=15,
     max_retries=1,
     backoff_seconds=0.01,
