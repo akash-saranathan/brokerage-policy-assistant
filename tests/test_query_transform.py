@@ -80,6 +80,7 @@ def test_llm_path_handles_genuinely_ambiguous_single_clause_query() -> None:
     query = "What happens if I don't settle up in time?"
 
     result = qt.transform_query(query, _TEST_CONFIG)
+    print(f"\nOriginal query: {query!r}\nTransformed query: {result!r}")
 
     assert len(result) >= 1
     # A rule-based split would return the query completely unchanged; the LLM path

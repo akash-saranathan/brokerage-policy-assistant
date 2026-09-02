@@ -143,6 +143,7 @@ def test_generate_answer_end_to_end_with_real_gemini() -> None:
     answer = generate_answer(
         "What is the initial margin requirement for index futures?", pipeline
     )
+    print(f"\n{answer.model_dump_json(indent=2)}")
 
     assert answer.abstained is False
     assert len(answer.citations) >= 1
