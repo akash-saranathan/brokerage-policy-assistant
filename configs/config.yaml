@@ -30,6 +30,14 @@ retrieval:
   semantic_top_k: 20
   rrf_k: 60
   reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  # Minimum cross-encoder score the top reranked result must clear before
+  # generation will even call Gemini (AC-05 abstention gate; NFR-08 "no
+  # answer without provenance above the abstention threshold"). Below this,
+  # generate_answer() abstains without a model call. ms-marco-MiniLM-L-6-v2
+  # scores unrelated query/passage pairs strongly negative and related pairs
+  # positive; -3.0 is a conservative starting point, not empirically tuned -
+  # revisit using Phase 4's RAGAS/failure-taxonomy results.
+  min_rerank_score: -3.0
 
 # Gemini-based query transformation (AC-07). See
 # src/brokerage_assistant/retrieval/query_transform.py for the fallback
@@ -37,5 +45,14 @@ retrieval:
 query_transform:
   model_name: gemini-2.5-flash
   timeout_seconds: 15
+  max_retries: 2
+  backoff_seconds: 1.0
+
+# Grounded generation (AC-02, AC-05, AC-06). See
+# src/brokerage_assistant/generation/generate.py for the abstention
+# fallback (NFR-05) when this call fails or times out.
+generation:
+  model_name: gemini-2.5-flash
+  timeout_seconds: 20
   max_retries: 2
   backoff_seconds: 1.0

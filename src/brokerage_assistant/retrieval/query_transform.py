@@ -19,6 +19,7 @@ import re
 
 from brokerage_assistant.config.loader import QueryTransformConfig
 from brokerage_assistant.llm.gemini_client import generate_text
+from brokerage_assistant.llm.json_utils import strip_code_fence
 from brokerage_assistant.llm.retry import GeminiCallFailed, call_with_retry
 
 _SPLIT_RE = re.compile(r"\s+(?:and also|as well as|and)\s+|\s*;\s*", re.IGNORECASE)
@@ -77,22 +78,11 @@ def decompose(query: str) -> list[str]:
     return parts if len(parts) > 1 else [query]
 
 
-def _strip_code_fence(text: str) -> str:
-    text = text.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1] if "\n" in text else ""
-        if text.endswith("```"):
-            text = text[:-3]
-        if text.lower().startswith("json"):
-            text = text[4:]
-    return text.strip()
-
-
 def transform_query_via_llm(query: str, model_name: str, timeout_seconds: float) -> list[str]:
     """Single Gemini call: rewrite/expand/decompose the query. Raises on any failure
     (network, timeout, or a response that isn't a valid JSON array of strings)."""
     raw = generate_text(_LLM_PROMPT_TEMPLATE.format(query=query), model_name, timeout_seconds)
-    parsed = json.loads(_strip_code_fence(raw))
+    parsed = json.loads(strip_code_fence(raw))
     if not isinstance(parsed, list) or not all(isinstance(item, str) for item in parsed):
         raise ValueError("Gemini query-transform response was not a JSON array of strings")
     cleaned = [item.strip() for item in parsed if item.strip()]

@@ -15,7 +15,7 @@ from brokerage_assistant.ingestion.parser import parse_corpus
 from brokerage_assistant.retrieval.bm25_retriever import BM25Retriever
 from brokerage_assistant.retrieval.fusion import reciprocal_rank_fusion
 from brokerage_assistant.retrieval.query_transform import transform_query
-from brokerage_assistant.retrieval.reranker import rerank
+from brokerage_assistant.retrieval.reranker import rerank_with_scores
 from brokerage_assistant.retrieval.semantic_retriever import SemanticRetriever
 
 
@@ -40,8 +40,12 @@ class RetrievalPipeline:
             semantic=SemanticRetriever(config),
         )
 
-    def retrieve(self, query: str) -> list[Chunk]:
-        """Run the full pipeline for one user query and return the final reranked chunks."""
+    def retrieve_with_scores(self, query: str) -> list[tuple[Chunk, float]]:
+        """Run the full pipeline for one user query, keeping each chunk's rerank score.
+
+        Used by generation (Phase 3) to gate on retrieval confidence before
+        ever calling Gemini - see config.retrieval.min_rerank_score.
+        """
         retrieval_config = self.config.retrieval
         ranked_lists: list[list[str]] = []
 
@@ -58,4 +62,10 @@ class RetrievalPipeline:
             if result.chunk_id in self.chunks_by_id
         ]
 
-        return rerank(query, candidates, retrieval_config.reranker_model, retrieval_config.top_k)
+        return rerank_with_scores(
+            query, candidates, retrieval_config.reranker_model, retrieval_config.top_k
+        )
+
+    def retrieve(self, query: str) -> list[Chunk]:
+        """Run the full pipeline for one user query and return the final reranked chunks."""
+        return [chunk for chunk, _ in self.retrieve_with_scores(query)]

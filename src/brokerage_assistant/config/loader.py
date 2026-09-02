@@ -37,9 +37,17 @@ class RetrievalConfig(BaseModel):
     semantic_top_k: int
     rrf_k: int
     reranker_model: str
+    min_rerank_score: float
 
 
 class QueryTransformConfig(BaseModel):
+    model_name: str
+    timeout_seconds: float
+    max_retries: int
+    backoff_seconds: float
+
+
+class GenerationConfig(BaseModel):
     model_name: str
     timeout_seconds: float
     max_retries: int
@@ -53,6 +61,7 @@ class AppConfig(BaseModel):
     vector_store: VectorStoreConfig
     retrieval: RetrievalConfig
     query_transform: QueryTransformConfig
+    generation: GenerationConfig
 
     def resolve_path(self, relative: str) -> Path:
         """Resolve a config-relative path (e.g. corpus.path) against the project root."""
