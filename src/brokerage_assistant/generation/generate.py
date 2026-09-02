@@ -15,11 +15,12 @@ shape so callers never need to special-case "why" it abstained:
 from __future__ import annotations
 
 import json
+import logging
 
 from pydantic import ValidationError
 
 from brokerage_assistant.config.loader import AppConfig, load_config
-from brokerage_assistant.generation.logging_utils import log_query_and_answer
+from brokerage_assistant.generation.logging_utils import log_query_and_answer, mask_pii
 from brokerage_assistant.generation.prompt import build_prompt
 from brokerage_assistant.ingestion.chunking import Chunk
 from brokerage_assistant.llm.gemini_client import generate_text
@@ -27,6 +28,8 @@ from brokerage_assistant.llm.json_utils import strip_code_fence
 from brokerage_assistant.llm.retry import GeminiCallFailed, call_with_retry
 from brokerage_assistant.retrieval.pipeline import RetrievalPipeline
 from brokerage_assistant.schemas.answer import Citation, GroundedAnswer
+
+logger = logging.getLogger("brokerage_assistant.generation.generate")
 
 ABSTENTION_MESSAGE = (
     "The corpus does not contain enough information to answer this question with confidence. "
@@ -89,17 +92,34 @@ def generate_answer(
 ) -> GroundedAnswer:
     """Answer one user question end-to-end, grounded in the corpus (AC-02, AC-05, AC-06)."""
     config = config or load_config()
+    logger.info("step 1/4 - query received: %s", mask_pii(query))
 
     scored = pipeline.retrieve_with_scores(query)
-    if not scored or scored[0][1] < config.retrieval.min_rerank_score:
+    if not scored:
+        logger.info("step 2/4 - abstaining: retrieval returned no candidates")
         answer = _abstain()
         log_query_and_answer(query, answer)
         return answer
+    if scored[0][1] < config.retrieval.min_rerank_score:
+        logger.info(
+            "step 2/4 - abstaining: top rerank score %.3f below threshold %.3f",
+            scored[0][1],
+            config.retrieval.min_rerank_score,
+        )
+        answer = _abstain()
+        log_query_and_answer(query, answer)
+        return answer
+    logger.info(
+        "step 2/4 - retrieval complete: %d candidate(s), top score %.3f",
+        len(scored),
+        scored[0][1],
+    )
 
     retrieved = [chunk for chunk, _ in scored]
     prompt = build_prompt(query, retrieved)
     generation_config = config.generation
 
+    logger.info("step 3/4 - calling Gemini (%s) for generation", generation_config.model_name)
     try:
         raw = call_with_retry(
             lambda: generate_text(
@@ -109,8 +129,15 @@ def generate_answer(
             backoff_seconds=generation_config.backoff_seconds,
         )
         answer = _parse_llm_response(raw, retrieved)
-    except (GeminiCallFailed, json.JSONDecodeError, ValidationError, AttributeError):
+    except (GeminiCallFailed, json.JSONDecodeError, ValidationError, AttributeError) as exc:
+        logger.warning("step 3/4 - generation call failed, abstaining: %r", exc)
         answer = _abstain()
 
+    logger.info(
+        "step 4/4 - done: abstained=%s confidence=%s citation_count=%d",
+        answer.abstained,
+        answer.confidence,
+        len(answer.citations),
+    )
     log_query_and_answer(query, answer)
     return answer

@@ -7,6 +7,7 @@ come from configs/config.yaml (NFR-04) - none are hard-coded here.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 from brokerage_assistant.config.loader import AppConfig, load_config
@@ -17,6 +18,8 @@ from brokerage_assistant.retrieval.fusion import reciprocal_rank_fusion
 from brokerage_assistant.retrieval.query_transform import transform_query
 from brokerage_assistant.retrieval.reranker import rerank_with_scores
 from brokerage_assistant.retrieval.semantic_retriever import SemanticRetriever
+
+logger = logging.getLogger("brokerage_assistant.retrieval.pipeline")
 
 
 @dataclass
@@ -49,7 +52,10 @@ class RetrievalPipeline:
         retrieval_config = self.config.retrieval
         ranked_lists: list[list[str]] = []
 
-        for sub_query in transform_query(query, self.config.query_transform):
+        sub_queries = transform_query(query, self.config.query_transform)
+        logger.info("query transformed into %d sub-quer(y/ies): %r", len(sub_queries), sub_queries)
+
+        for sub_query in sub_queries:
             bm25_hits = self.bm25.search(sub_query, retrieval_config.bm25_top_k)
             semantic_hits = self.semantic.search(sub_query, retrieval_config.semantic_top_k)
             ranked_lists.append([hit.chunk.chunk_id for hit in bm25_hits])
