@@ -116,7 +116,7 @@ RAGAS scores over the 20 answerable golden-set questions (2 abstention questions
 - [`docs/model-comparison.md`](docs/model-comparison.md) — the two-model comparison and generation-model selection rationale (AC-10).
 - [`docs/cost-latency-notes.md`](docs/cost-latency-notes.md) — concept-level cost/latency estimate (NFR-07).
 - [`eval/reports/failure_taxonomy.md`](eval/reports/failure_taxonomy.md) — retrieval vs. grounding vs. synthesis failure analysis.
-- `docs/screenshots/` — UI examples showing a grounded answer with citations and an abstention, captured from the manual-testing UI (`make ui`).
+- [`docs/screenshots/snippets.md`](docs/screenshots/snippets.md) — UI screenshots (grounded answer, abstention, multi-part question) captured from the manual-testing UI (`make ui`), with the question asked and why each is relevant.
 
 ## Status
 
