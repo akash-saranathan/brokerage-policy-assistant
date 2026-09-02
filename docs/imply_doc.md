@@ -88,3 +88,57 @@ Running it a second time repeats steps 1-5 exactly, but since every chunk ID is 
 - **bge-small over bge-base**: bge-base scores a couple of points higher on the standard MTEB retrieval benchmark, but it's 3x bigger and produces vectors twice as large (768 vs 384 numbers) for a corpus of just 35 documents where that quality gap likely won't even be measurable. Chose the cheaper option since the corpus size doesn't demand the bigger model.
 - **Upsert-by-ID over "wipe and rebuild every time"**: an alternative idempotency strategy would be to delete the whole collection and rebuild it from scratch on every run. That would also be idempotent, but upsert-by-ID is cheaper (skips re-writing unchanged chunks) and is closer to how a real incremental ingestion pipeline would behave if the corpus grew over time.
 - **A single `config.yaml` for both Phase 1 and Phase 2 settings**: retrieval settings (top-K, reranker model) that Phase 2 will actually use are already present in the config file, even though nothing reads them yet. This was a deliberate choice to have one externalization point from the very start, rather than adding a second config file later.
+
+---
+
+## Phase 2 — Retrieval Engine
+
+### 1. What was built
+
+- `src/brokerage_assistant/retrieval/bm25_retriever.py` — keyword-based (lexical) search over the corpus.
+- `src/brokerage_assistant/retrieval/semantic_retriever.py` — meaning-based (vector) search over the Chroma store built in Phase 1.
+- `src/brokerage_assistant/ingestion/vectorstore.py` — gained one new method, `query()`, so the semantic retriever can ask Chroma for nearest neighbors (Phase 1 only ever wrote to this store; Phase 2 is the first code that reads from it).
+- `src/brokerage_assistant/retrieval/fusion.py` — Reciprocal Rank Fusion (RRF), which merges the BM25 list and the semantic list into one combined ranking.
+- `src/brokerage_assistant/retrieval/reranker.py` — a cross-encoder model that re-scores the fused candidates more carefully before the final list is produced.
+- `src/brokerage_assistant/retrieval/query_transform.py` — rewrites a user's question before it's searched: splits multi-part questions into separate questions, and expands known abbreviations (like "F&O" or "STT") into their full form.
+- `src/brokerage_assistant/retrieval/pipeline.py` — the orchestrator, `RetrievalPipeline`, that runs all of the above in order for a single incoming question.
+- `tests/test_fusion.py`, `tests/test_query_transform.py`, `tests/test_retrieval.py` — automated tests, the last of which ingests the real corpus and runs a full question through the entire pipeline.
+
+### 2. Why each piece exists
+
+**Why both BM25 and semantic search, instead of just one?** They fail in different, complementary ways. BM25 (lexical) is excellent when the question uses the exact same words as the corpus (e.g. "STT" matching "STT" verbatim) but misses a question that's phrased differently even though it means the same thing. Semantic search (vector similarity) is the opposite: it understands that "how much tax do I pay when I sell shares" is close in meaning to "Securities Transaction Tax," even with zero words in common, but it can occasionally miss an exact technical term buried in a sea of similar-sounding clauses. Running both and combining the results covers more ground than either alone — this is what AC-03 requires.
+
+**Why Reciprocal Rank Fusion (RRF) specifically, instead of just averaging scores?** BM25 scores and vector-similarity scores are not measured on the same scale (one might range 0-30, the other -1 to 1) — averaging them directly would let whichever method happens to produce bigger numbers dominate, for no principled reason. RRF sidesteps this entirely by only looking at *rank position* (1st place, 2nd place, ...) in each list, never the raw score. A chunk that lands in the top few results of *both* lists gets a high combined score; a chunk that only one method liked still gets counted, just less.
+
+**Why a cross-encoder reranker as a second stage, instead of just trusting the fused ranking?** BM25 and the embedding model both score a query against a chunk independently and fast, which is what makes them cheap enough to run over the whole corpus. A cross-encoder is slower but more accurate: it looks at the query and a candidate chunk *together* in one pass and produces a much better relevance judgment. Running it over every document in the corpus would be too slow, but running it only over the ~20-40 candidates that fusion already narrowed things down to is fast and meaningfully improves final quality. This two-stage "cheap broad search, then expensive narrow re-check" pattern is standard in retrieval systems for exactly this reason.
+
+**Why local, rule-based query transformation instead of asking Gemini to rewrite the question?** Two reasons. First, cost and latency: an LLM-based rewrite would mean an API call on *every single question* before retrieval even starts, which is a real, ongoing cost for something a simple heuristic already handles well in this narrow domain. Second, it keeps Gemini entirely out of Phases 1-2, which only need local models - Gemini is deliberately reserved for Phase 3 (generation) and Phase 4 (evaluation), where an LLM's judgment is actually necessary and no local alternative would do the job. A splitter for "X and Y"-style questions, plus a small dictionary of domain acronyms (F&O, STT, KYC, PoA, MTM...), covers what AC-07 asks for without needing a model call.
+
+### 3. How it actually works, step by step
+
+Calling `RetrievalPipeline.build()` does two setup steps: it re-parses and re-chunks the corpus in memory (for BM25, which needs the full text of every chunk to build its index) and it opens a connection to the already-persisted Chroma store from Phase 1 (for semantic search - it does *not* re-ingest anything, just reads what's already there).
+
+Then, for one incoming question, `pipeline.retrieve(query)` does:
+
+1. **Query transformation** (`query_transform.py`) — the question is split into sub-questions if it contains "and"/"as well as"/a semicolon (e.g. "What is the STT on equity delivery and what is the DP charge?" becomes two separate questions), and each sub-question has any recognized acronym expanded in parentheses.
+2. **Search, per sub-question** — each sub-question is run through both `BM25Retriever.search()` and `SemanticRetriever.search()` independently, each returning its own ranked list of chunk IDs.
+3. **Fusion** (`fusion.py`) — all of those ranked lists (one BM25 list and one semantic list per sub-question) are merged into a single ranking using RRF.
+4. **Reranking** (`reranker.py`) — the top fused candidates are re-scored by the cross-encoder model, using the *original, untransformed* question (the cross-encoder is accurate enough not to need the transformation step), and only the configured `top_k` survive.
+5. **Return** — the final list of chunks (with full citation metadata already attached, since these are the same `Chunk` objects from Phase 1's chunking) is handed back to the caller. Phase 3 will be what turns this into an actual generated answer.
+
+### 4. AC / NFR / rubric coverage — pointing at the actual code
+
+| Requirement | Where it's actually satisfied |
+|---|---|
+| **AC-03** (hybrid retrieval + fusion) | `retrieval/bm25_retriever.py` + `retrieval/semantic_retriever.py` (the two retrieval methods), `retrieval/fusion.py::reciprocal_rank_fusion()` (the fusion), wired together in `retrieval/pipeline.py::RetrievalPipeline.retrieve()`. Proven by `tests/test_retrieval.py::test_hybrid_retrieval_surfaces_relevant_clause`. |
+| **AC-04** (reranking before generation) | `retrieval/reranker.py::rerank()`, called as the last step of `pipeline.py::retrieve()`. Proven by `tests/test_retrieval.py::test_reranked_results_respect_configured_top_k`. |
+| **AC-07** (query transformation for multi-part/ambiguous queries) | `retrieval/query_transform.py::transform_query()` (decomposition + acronym expansion), applied before search in `pipeline.py::retrieve()`. Proven by `tests/test_query_transform.py` (unit-level) and `tests/test_retrieval.py::test_multi_part_query_surfaces_both_topics` (end-to-end). |
+| **NFR-04** (externalized retrieval config) | Every tunable value used in `pipeline.py` (`top_k`, `bm25_top_k`, `semantic_top_k`, `rrf_k`, `reranker_model`) is read from `config.retrieval`, which comes from `configs/config.yaml` - none are hard-coded in the retrieval code. |
+| **Rubric 7.3 — Retrieval Quality (25 marks)** | Hybrid search: bm25/semantic retrievers. RRF fusion: `fusion.py`. Reranking: `reranker.py`. Query transformation: `query_transform.py`. Retrieval config surfaced: `configs/config.yaml`'s `retrieval:` section. |
+
+### 5. Design trade-offs, in plain terms
+
+- **RRF over score-normalization approaches**: an alternative to RRF would be to normalize both score types (e.g. min-max scaling) and then average them. That can work, but it requires tuning and is sensitive to outlier scores skewing the normalization. RRF needs no tuning of the score scale at all — it only cares about rank order — which makes it a safer default for a project this size.
+- **Reranking only the fused top candidates, not the whole corpus**: the cross-encoder is meaningfully slower per-comparison than BM25 or embedding similarity. Running it over all ~130 chunks for every query would still be fast enough on this tiny corpus, but doesn't scale, and doing the expensive step only after cheap methods have already narrowed the field is the standard, defensible pattern regardless of corpus size.
+- **Local heuristic query transformation over an LLM-based rewrite**: this trades away the ability to handle truly novel phrasings an acronym dictionary wouldn't catch, in exchange for zero added latency, zero added cost, and zero dependency on Gemini being available during retrieval. Given the corpus's vocabulary is fixed and known in advance, the heuristic's coverage is good enough, and the trade-off favors simplicity and the "no Gemini outside generation/eval" project constraint.
+- **BM25 index rebuilt in memory on every `RetrievalPipeline.build()` call, rather than persisted**: BM25Okapi is fast to build even from scratch (well under a second for ~130 chunks), so persisting it separately would add complexity (another artifact to keep in sync with the corpus) for no real performance benefit at this corpus size.
