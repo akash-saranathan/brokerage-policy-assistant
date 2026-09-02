@@ -211,3 +211,39 @@ For one incoming question, `generate_answer(query, pipeline, config)` does:
 ## Early addition: manual-testing Streamlit UI
 
 Built right after Phase 3, pulled forward from Phase 5, purely as a manual-testing aid - not the formal Phase 5 interface deliverable, and not graded pipeline logic. `app/streamlit_app.py` is a thin chat UI (sidebar conversation list, in-memory only via `st.session_state`, no persistence) that calls `RetrievalPipeline.build()` and `generate_answer()` directly - no retrieval or generation logic is duplicated here. Each assistant message renders the full structured output (citations, applicable clause, threshold/timeline, required action, confidence), not just the answer text, and an abstained answer is shown as a warning rather than a normal message, so grounding can actually be eyeballed while testing. Run via `make ui`. Formal Phase 5 polish (README, cost/latency notes, final hygiene, and any further UI work) still happens in its normal place later.
+
+---
+
+## Phase 5 — Interface, Hygiene & Wrap-up
+
+### 1. What was built
+
+- `README.md` — rewritten from a one-line status stub into the real project documentation: overview, an ASCII architecture diagram, prerequisites, a full quick-start (venv, deps, `.env`, ingest, query, eval, UI), a project-structure tree, a key-results summary pulled from Phase 4's actual committed numbers, a secrets/config section, and links to every other doc.
+- `docs/cost-latency-notes.md` — a concept-level cost/latency estimate (NFR-07), built from real numbers already on hand rather than a fresh benchmark: 17 real generation-call durations pulled straight from `logs/app.log` (Phase 4's latency logging), and token-size estimates derived from `generation/prompt.py`'s actual prompt construction (system instructions + up to `retrieval.top_k` retrieved clauses + question).
+- `Makefile` fix — `make eval` previously called `python eval/run_eval.py` with no arguments, which would fail outright now that the harness requires `--model` (added in Phase 4 for cross-judge support). Fixed to pass `--model`/`--judge` with sensible defaults, overridable via `MODEL=`/`JUDGE=` — this is the actual command NFR-02's "single documented command" claim depends on, so it had to actually work, not just be documented as if it did.
+- `docs/screenshots/` — a new folder (with a short README explaining what goes there) for the manually-captured UI screenshots showing a grounded answer and an abstention.
+- `.env.example` audit — `GEMINI_COMPARISON_MODEL` still said `gemini-3.6-flash`, the model Phase 4 abandoned early on due to a 20-requests/day free-tier cap; updated to `gemini-3.1-flash-lite`, the model actually used for the comparison run.
+
+### 2. Why each piece exists
+
+**Why pull latency numbers from `logs/app.log` instead of running a fresh benchmark?** NFR-07 explicitly asks for a concept-level estimate, not formal benchmarking - and Phase 4's two full evaluation runs already generated real, representative timing data (every generation call's duration was logged). Re-running queries just to produce a number that already exists would be pure waste, especially given the free-tier quota discipline the whole project has maintained since Phase 4.
+
+**Why did the traceability pass matter enough to run before writing the README, not after?** Running `grep` for every AC-NN/NFR-NN id across `specs/`, `docs/`, `src/`, `tests/`, and `eval/` first - before writing anything - surfaced two real gaps: NFR-02 (the single-command requirement) had no reference anywhere except a bare Makefile comment, and NFR-01 (no secrets committed) was only mentioned in this file, which explicitly says it isn't graded evidence. Knowing that going in meant the README could be written to close both gaps on purpose (an explicit "Secrets & Configuration" section, an NFR-02-tagged quick-start), rather than writing the README first and hoping it happened to cover everything.
+
+**Why fix the Makefile instead of just documenting the correct raw command in the README?** The whole point of NFR-02 is "single documented command" - if the README's own quick-start pointed at a `make eval` that would actually fail (missing a required CLI argument), that's not satisfying the requirement, it's contradicting it while looking like it satisfies it. The fix is small (pass through `--model`/`--judge` with defaults) and doesn't touch `run_eval.py`'s actual logic at all.
+
+### 3. AC / NFR / rubric coverage - pointing at the actual code
+
+| Requirement | Where it's actually satisfied |
+|---|---|
+| **NFR-02** (single documented command, README quick-start) | `README.md`'s Quick-Start section; `Makefile`'s `ingest`/`query`/`eval`/`ui` targets, all now actually runnable as documented. |
+| **NFR-07** (cost/latency, concept level) | `docs/cost-latency-notes.md`, built from real logged latency data and real prompt-size estimates. |
+| **NFR-01** (no secrets committed) | `README.md`'s Secrets & Configuration section, now a real graded-evidence reference (previously only mentioned in this non-graded file); `.env.example` audited and corrected to match the models actually in use. |
+| **Rubric 7.6** (remaining marks: reproducibility/secrets, cost & latency) | `README.md` + `docs/cost-latency-notes.md` + the corrected `.env.example`. |
+| **8.1 Mandatory checklist** | README quick-start closes out the last unchecked mandatory item from Phase 1-4's work. |
+
+### 4. Design trade-offs, in plain terms
+
+- **A concept-level cost/latency note instead of a real benchmark**: the explicit instruction (NFR-07's wording) is "no benchmarking required" - building a proper load-test harness here would be solving a problem nobody asked to have solved, at the cost of time and a chunk of the free-tier daily quota that Phase 4 already had to carefully budget.
+- **`docs/screenshots/` created with a placeholder README rather than left undocumented**: git doesn't track empty folders, and the main README links to this folder - a folder that doesn't exist yet (screenshots are captured manually, outside this session) would be a dead link. The placeholder README explains exactly what belongs there and why, so the link resolves to something useful even before the images are added.
+- **`docs/PLAN.md` deliberately not deleted yet**: the plan's own Phase 5 checklist says to delete it at this point, but final review of the whole build is still in progress - deleting a working reference document before that review is done risks losing a document that's still actively useful, for a cleanup step that costs nothing to defer a little longer.
