@@ -1,0 +1,397 @@
+2026-09-02 12:03:30 INFO brokerage_assistant.generation: query='What time does the pre-open trading session run?' abstained=False confidence=high citation_count=1
+2026-09-02 12:05:42 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What happens to the unfilled portion of an Immediate-or-Cancel order in the exchange rulebook']
+2026-09-02 12:05:43 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?
+2026-09-02 12:05:43 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.703
+2026-09-02 12:05:43 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 12:05:58 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 12:05:58 INFO brokerage_assistant.generation: query='What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?' abstained=False confidence=high citation_count=1
+2026-09-02 12:08:34 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the maximum validity period for a Good-Till-Date order in the exchange rulebook', 'What happens to a resting Good-Till-Date order if the underlying security undergoes a corporate action before it fills']
+2026-09-02 12:08:35 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?
+2026-09-02 12:08:35 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.110
+2026-09-02 12:08:35 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 12:08:47 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 12:08:47 INFO brokerage_assistant.generation: query='What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?' abstained=False confidence=high citation_count=2
+2026-09-02 15:30:54 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1250ms
+2026-09-02 15:30:54 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What time does the pre-open trading session run?']
+2026-09-02 15:31:03 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What time does the pre-open trading session run?
+2026-09-02 15:31:03 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 10.756
+2026-09-02 15:31:03 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:31:04 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 912ms
+2026-09-02 15:31:04 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:31:04 INFO brokerage_assistant.generation: query='What time does the pre-open trading session run?' abstained=False confidence=high citation_count=1
+2026-09-02 15:32:26 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 680ms
+2026-09-02 15:32:26 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What happens to the unfilled portion of an Immediate-or-Cancel order in the exchange rulebook']
+2026-09-02 15:32:27 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?
+2026-09-02 15:32:27 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.703
+2026-09-02 15:32:27 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:32:28 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 829ms
+2026-09-02 15:32:28 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:32:28 INFO brokerage_assistant.generation: query='What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?' abstained=False confidence=high citation_count=1
+2026-09-02 15:33:51 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 741ms
+2026-09-02 15:33:51 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the maximum validity period for a Good-Till-Date order in the exchange rulebook?', 'What happens to a resting Good-Till-Date order if the underlying security undergoes a corporate action before it fills?']
+2026-09-02 15:33:53 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?
+2026-09-02 15:33:53 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.110
+2026-09-02 15:33:53 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:34:03 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 9966ms
+2026-09-02 15:34:03 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 15:34:03 INFO brokerage_assistant.generation: query='What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?' abstained=False confidence=high citation_count=2
+2026-09-02 15:36:15 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 736ms
+2026-09-02 15:36:15 INFO brokerage_assistant.retrieval.pipeline: query transformed into 3 sub-quer(y/ies): ['what are the order limits and trading limits in the exchange rulebook', 'what are the margin limits and exposure limits for futures and options trading', 'what are the position limits and trading limits for account opening and trading terms']
+2026-09-02 15:36:17 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What are the limits on my trading activity?
+2026-09-02 15:36:17 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 0.454
+2026-09-02 15:36:17 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:36:19 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1615ms
+2026-09-02 15:36:19 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:36:19 INFO brokerage_assistant.generation: query='What are the limits on my trading activity?' abstained=False confidence=high citation_count=1
+2026-09-02 15:37:53 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 32799ms
+2026-09-02 15:37:53 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the minimum trade value or order size for a transaction to be classified as a block deal under exchange rulebook regulations']
+2026-09-02 15:37:54 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the minimum trade value for a transaction to be classified as a block deal?
+2026-09-02 15:37:54 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.612
+2026-09-02 15:37:54 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:37:55 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 872ms
+2026-09-02 15:37:55 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:37:55 INFO brokerage_assistant.generation: query='What is the minimum trade value for a transaction to be classified as a block deal?' abstained=False confidence=high citation_count=1
+2026-09-02 15:53:10 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the minimum trade value or order size for a transaction to be classified as a block deal under exchange rulebook regulations']
+2026-09-02 15:53:22 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the minimum trade value for a transaction to be classified as a block deal?
+2026-09-02 15:53:22 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.612
+2026-09-02 15:53:22 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:53:52 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 29958ms
+2026-09-02 15:53:52 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:53:52 INFO brokerage_assistant.generation: query='What is the minimum trade value for a transaction to be classified as a block deal?' abstained=False confidence=high citation_count=1
+2026-09-02 15:55:17 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 810ms
+2026-09-02 15:55:17 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the base initial margin requirement for benchmark index futures positions in the futures and options policy']
+2026-09-02 15:55:18 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the base initial margin requirement for benchmark index futures positions?
+2026-09-02 15:55:18 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 7.553
+2026-09-02 15:55:18 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:55:36 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 18919ms
+2026-09-02 15:55:36 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:55:36 INFO brokerage_assistant.generation: query='What is the base initial margin requirement for benchmark index futures positions?' abstained=False confidence=high citation_count=1
+2026-09-02 15:57:24 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 3720ms
+2026-09-02 15:57:24 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the timeline or deadline for a client to cure a margin shortfall after a margin call is issued under margin and futures and options policy?']
+2026-09-02 15:57:25 INFO brokerage_assistant.generation.generate: step 1/4 - query received: How long does a client have to cure a margin shortfall after a margin call is issued?
+2026-09-02 15:57:25 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.569
+2026-09-02 15:57:25 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:57:26 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 950ms
+2026-09-02 15:57:26 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 15:57:26 INFO brokerage_assistant.generation: query='How long does a client have to cure a margin shortfall after a margin call is issued?' abstained=False confidence=high citation_count=1
+2026-09-02 15:59:08 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 708ms
+2026-09-02 15:59:08 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the intraday margin benefit for futures positions squared off before session close?', 'What is the maximum combined intraday leverage allowed across all futures and options positions?']
+2026-09-02 15:59:09 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?
+2026-09-02 15:59:09 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.842
+2026-09-02 15:59:09 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 15:59:11 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1334ms
+2026-09-02 15:59:11 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 15:59:11 INFO brokerage_assistant.generation: query='What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?' abstained=False confidence=high citation_count=2
+2026-09-02 16:00:47 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 5119ms
+2026-09-02 16:00:47 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is the minimum net worth requirement for a client to write uncovered options in futures and options trading', 'what is the minimum net worth requirement for a client to write naked options according to margin and futures and options policy']
+2026-09-02 16:00:49 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What minimum net worth must a client maintain to write naked (uncovered) options?
+2026-09-02 16:00:49 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.343
+2026-09-02 16:00:49 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:00:50 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 963ms
+2026-09-02 16:00:50 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:00:50 INFO brokerage_assistant.generation: query='What minimum net worth must a client maintain to write naked (uncovered) options?' abstained=False confidence=high citation_count=1
+2026-09-02 16:03:00 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1236ms
+2026-09-02 16:03:00 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the settlement cycle for equity delivery trades']
+2026-09-02 16:03:01 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the settlement cycle for equity delivery trades?
+2026-09-02 16:03:01 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.067
+2026-09-02 16:03:01 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:03:04 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 3161ms
+2026-09-02 16:03:04 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:03:04 INFO brokerage_assistant.generation: query='What is the settlement cycle for equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 16:10:25 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1858ms
+2026-09-02 16:10:25 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what price is a defaulting seller charged when an auction is used to source securities for delivery default']
+2026-09-02 16:10:31 INFO brokerage_assistant.generation.generate: step 1/4 - query received: If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?
+2026-09-02 16:10:31 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.969
+2026-09-02 16:10:31 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:10:32 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1021ms
+2026-09-02 16:10:32 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:10:32 INFO brokerage_assistant.generation: query='If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?' abstained=False confidence=high citation_count=1
+2026-09-02 16:11:36 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 631ms
+2026-09-02 16:11:36 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['settlement cycle for selling shares equity payout timeline', 'funds payout schedule after selling shares']
+2026-09-02 16:11:37 INFO brokerage_assistant.generation.generate: step 1/4 - query received: When do I get paid after selling my shares?
+2026-09-02 16:11:37 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -0.992
+2026-09-02 16:11:37 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:11:38 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1043ms
+2026-09-02 16:11:38 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:11:38 INFO brokerage_assistant.generation: query='When do I get paid after selling my shares?' abstained=False confidence=high citation_count=1
+2026-09-02 16:12:53 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 829ms
+2026-09-02 16:12:53 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the penalty or procedure if I fail to deliver securities by the pay-in deadline?', 'How is the settlement price determined in the auction resulting from a short delivery of securities?']
+2026-09-02 16:12:55 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?
+2026-09-02 16:12:55 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.799
+2026-09-02 16:12:55 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:12:56 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1058ms
+2026-09-02 16:12:56 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 16:12:56 INFO brokerage_assistant.generation: query='What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?' abstained=False confidence=high citation_count=2
+2026-09-02 16:16:14 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 629ms
+2026-09-02 16:16:14 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what identity documents are mandatory to open a trading account']
+2026-09-02 16:16:15 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What identity documents are mandatory to open a trading account?
+2026-09-02 16:16:15 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.748
+2026-09-02 16:16:15 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:16:16 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 948ms
+2026-09-02 16:16:16 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:16:16 INFO brokerage_assistant.generation: query='What identity documents are mandatory to open a trading account?' abstained=False confidence=high citation_count=1
+2026-09-02 16:17:42 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 6664ms
+2026-09-02 16:17:42 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['after how many months of no order activity is a trading account marked dormant account-opening and trading terms']
+2026-09-02 16:17:43 INFO brokerage_assistant.generation.generate: step 1/4 - query received: After how many months of no order activity is a trading account marked dormant?
+2026-09-02 16:17:43 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.283
+2026-09-02 16:17:43 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:17:46 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 3825ms
+2026-09-02 16:17:46 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:17:46 INFO brokerage_assistant.generation: query='After how many months of no order activity is a trading account marked dormant?' abstained=False confidence=high citation_count=1
+2026-09-02 16:20:27 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 686ms
+2026-09-02 16:20:27 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is required to reactivate a dormant account', 'does account reactivation restore suspended trading segments']
+2026-09-02 16:20:28 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?
+2026-09-02 16:20:28 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.821
+2026-09-02 16:20:28 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:20:29 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1007ms
+2026-09-02 16:20:29 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:20:29 INFO brokerage_assistant.generation: query='What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?' abstained=False confidence=high citation_count=1
+2026-09-02 16:21:30 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 765ms
+2026-09-02 16:21:30 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['authorized person or power of attorney trading on behalf of account holder account-opening and trading terms', 'delegating trade execution to another person trading authorization terms']
+2026-09-02 16:21:31 INFO brokerage_assistant.generation.generate: step 1/4 - query received: Can someone else place trades on my behalf?
+2026-09-02 16:21:31 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -0.182
+2026-09-02 16:21:31 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:21:40 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 8394ms
+2026-09-02 16:21:40 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:21:40 INFO brokerage_assistant.generation: query='Can someone else place trades on my behalf?' abstained=False confidence=high citation_count=1
+2026-09-02 16:22:43 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 563ms
+2026-09-02 16:22:43 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['Can I trade international stocks like US equities through my Northbridge Securities account']
+2026-09-02 16:22:44 INFO brokerage_assistant.generation.generate: step 1/4 - query received: Can I trade international stocks like US equities through my Northbridge Securities account?
+2026-09-02 16:22:44 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 1.622
+2026-09-02 16:22:44 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:22:45 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1501ms
+2026-09-02 16:22:45 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=True confidence=none citation_count=0
+2026-09-02 16:22:45 INFO brokerage_assistant.generation: query='Can I trade international stocks like US equities through my Northbridge Securities account?' abstained=True confidence=none citation_count=0
+2026-09-02 16:24:36 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1280ms
+2026-09-02 16:24:36 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the brokerage rate and fee schedule for equity delivery trades']
+2026-09-02 16:24:37 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What brokerage rate applies to equity delivery trades?
+2026-09-02 16:24:37 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.659
+2026-09-02 16:24:37 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:24:51 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 13880ms
+2026-09-02 16:24:51 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:24:51 INFO brokerage_assistant.generation: query='What brokerage rate applies to equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 16:27:38 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the brokerage rate and fee schedule for equity delivery trades']
+2026-09-02 16:27:46 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What brokerage rate applies to equity delivery trades?
+2026-09-02 16:27:46 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.659
+2026-09-02 16:27:46 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:27:48 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1852ms
+2026-09-02 16:27:48 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:27:48 INFO brokerage_assistant.generation: query='What brokerage rate applies to equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 16:29:12 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 666ms
+2026-09-02 16:29:12 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the Securities Transaction Tax rate on equity delivery trades']
+2026-09-02 16:29:13 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the Securities Transaction Tax rate on equity delivery trades?
+2026-09-02 16:29:13 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.628
+2026-09-02 16:29:13 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:29:14 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 858ms
+2026-09-02 16:29:14 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:29:14 INFO brokerage_assistant.generation: query='What is the Securities Transaction Tax rate on equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 16:30:36 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 649ms
+2026-09-02 16:30:36 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is the annual account maintenance charge', 'is the annual account maintenance charge ever waived']
+2026-09-02 16:30:36 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the annual account maintenance charge, and is it ever waived?
+2026-09-02 16:30:36 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.144
+2026-09-02 16:30:36 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:30:37 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1094ms
+2026-09-02 16:30:37 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 16:30:37 INFO brokerage_assistant.generation: query='What is the annual account maintenance charge, and is it ever waived?' abstained=False confidence=high citation_count=2
+2026-09-02 16:33:11 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 2411ms
+2026-09-02 16:33:11 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['How are capital gains on my stock trading profits taxed']
+2026-09-02 16:33:12 INFO brokerage_assistant.generation.generate: step 1/4 - query received: How are capital gains on my stock trading profits taxed?
+2026-09-02 16:33:12 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -1.786
+2026-09-02 16:33:12 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 16:33:12 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 858ms
+2026-09-02 16:33:12 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=True confidence=none citation_count=0
+2026-09-02 16:33:12 INFO brokerage_assistant.generation: query='How are capital gains on my stock trading profits taxed?' abstained=True confidence=none citation_count=0
+2026-09-02 16:39:03 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What time does the pre-open trading session run?']
+2026-09-02 16:39:11 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What time does the pre-open trading session run?
+2026-09-02 16:39:11 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 10.756
+2026-09-02 16:39:11 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:39:14 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 3084ms
+2026-09-02 16:39:14 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:39:14 INFO brokerage_assistant.generation: query='What time does the pre-open trading session run?' abstained=False confidence=high citation_count=1
+2026-09-02 16:40:26 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What happens to the unfilled portion of an Immediate-or-Cancel order in the exchange rulebook']
+2026-09-02 16:40:28 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?
+2026-09-02 16:40:28 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.703
+2026-09-02 16:40:28 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:40:31 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 2584ms
+2026-09-02 16:40:31 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:40:31 INFO brokerage_assistant.generation: query='What happens to the unfilled portion of an Immediate-or-Cancel (IOC) order?' abstained=False confidence=high citation_count=1
+2026-09-02 16:41:44 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the maximum validity period for a Good-Till-Date order in the exchange rulebook?', 'What happens to a resting Good-Till-Date order if the underlying security undergoes a corporate action before it fills?']
+2026-09-02 16:41:45 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?
+2026-09-02 16:41:45 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.110
+2026-09-02 16:41:45 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:41:53 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 7686ms
+2026-09-02 16:41:53 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 16:41:53 INFO brokerage_assistant.generation: query='What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?' abstained=False confidence=high citation_count=2
+2026-09-02 16:43:07 INFO brokerage_assistant.retrieval.pipeline: query transformed into 3 sub-quer(y/ies): ['what are the order limits and trading limits in the exchange rulebook', 'what are the margin limits and exposure limits for futures and options trading', 'what are the position limits and trading limits for account opening and trading terms']
+2026-09-02 16:43:08 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What are the limits on my trading activity?
+2026-09-02 16:43:08 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 0.454
+2026-09-02 16:43:08 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:43:16 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 7596ms
+2026-09-02 16:43:16 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:43:16 INFO brokerage_assistant.generation: query='What are the limits on my trading activity?' abstained=False confidence=high citation_count=1
+2026-09-02 16:44:29 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the minimum trade value or order size for a transaction to be classified as a block deal under exchange rulebook regulations']
+2026-09-02 16:44:30 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the minimum trade value for a transaction to be classified as a block deal?
+2026-09-02 16:44:30 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.612
+2026-09-02 16:44:30 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:44:32 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 2191ms
+2026-09-02 16:44:32 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:44:32 INFO brokerage_assistant.generation: query='What is the minimum trade value for a transaction to be classified as a block deal?' abstained=False confidence=high citation_count=1
+2026-09-02 16:45:45 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the base initial margin requirement for benchmark index futures positions in the futures and options policy']
+2026-09-02 16:45:46 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the base initial margin requirement for benchmark index futures positions?
+2026-09-02 16:45:46 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 7.553
+2026-09-02 16:45:46 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:45:47 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1805ms
+2026-09-02 16:45:47 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:45:47 INFO brokerage_assistant.generation: query='What is the base initial margin requirement for benchmark index futures positions?' abstained=False confidence=high citation_count=1
+2026-09-02 16:47:00 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the timeline or deadline for a client to cure a margin shortfall after a margin call is issued under margin and futures and options policy?']
+2026-09-02 16:47:01 INFO brokerage_assistant.generation.generate: step 1/4 - query received: How long does a client have to cure a margin shortfall after a margin call is issued?
+2026-09-02 16:47:01 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.569
+2026-09-02 16:47:01 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:47:06 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 5229ms
+2026-09-02 16:47:06 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:47:06 INFO brokerage_assistant.generation: query='How long does a client have to cure a margin shortfall after a margin call is issued?' abstained=False confidence=high citation_count=1
+2026-09-02 16:48:19 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the intraday margin benefit for futures positions squared off before session close?', 'What is the maximum combined intraday leverage allowed across all futures and options positions?']
+2026-09-02 16:48:21 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?
+2026-09-02 16:48:21 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.842
+2026-09-02 16:48:21 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:48:24 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 3605ms
+2026-09-02 16:48:24 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 16:48:24 INFO brokerage_assistant.generation: query='What is the intraday margin benefit for futures positions squared off before session close, and what is the maximum combined intraday leverage allowed across all F&O positions?' abstained=False confidence=high citation_count=2
+2026-09-02 16:50:22 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is the minimum net worth requirement for a client to write uncovered options in futures and options trading', 'what is the minimum net worth requirement for a client to write naked options according to margin and futures and options policy']
+2026-09-02 16:50:23 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What minimum net worth must a client maintain to write naked (uncovered) options?
+2026-09-02 16:50:23 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.343
+2026-09-02 16:50:23 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:50:26 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 2844ms
+2026-09-02 16:50:26 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:50:26 INFO brokerage_assistant.generation: query='What minimum net worth must a client maintain to write naked (uncovered) options?' abstained=False confidence=high citation_count=1
+2026-09-02 16:51:38 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the settlement cycle for equity delivery trades']
+2026-09-02 16:51:39 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the settlement cycle for equity delivery trades?
+2026-09-02 16:51:39 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.067
+2026-09-02 16:51:39 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:51:41 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1880ms
+2026-09-02 16:51:41 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:51:41 INFO brokerage_assistant.generation: query='What is the settlement cycle for equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 16:56:16 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what price is a defaulting seller charged when an auction is used to source securities for delivery default']
+2026-09-02 16:56:23 INFO brokerage_assistant.generation.generate: step 1/4 - query received: If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?
+2026-09-02 16:56:23 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.969
+2026-09-02 16:56:23 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:56:24 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1661ms
+2026-09-02 16:56:24 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:56:24 INFO brokerage_assistant.generation: query='If a seller defaults on delivery and an auction is used to source the securities, what price is the defaulting seller charged?' abstained=False confidence=high citation_count=1
+2026-09-02 16:57:38 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['settlement cycle for selling shares equity payout timeline', 'funds payout schedule after selling shares']
+2026-09-02 16:57:40 INFO brokerage_assistant.generation.generate: step 1/4 - query received: When do I get paid after selling my shares?
+2026-09-02 16:57:40 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -0.992
+2026-09-02 16:57:40 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:57:41 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1079ms
+2026-09-02 16:57:41 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 16:57:41 INFO brokerage_assistant.generation: query='When do I get paid after selling my shares?' abstained=False confidence=high citation_count=1
+2026-09-02 16:58:53 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the penalty or procedure if I fail to deliver securities by the pay-in deadline?', 'How is the settlement price determined in the auction resulting from a short delivery of securities?']
+2026-09-02 16:58:55 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?
+2026-09-02 16:58:55 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.799
+2026-09-02 16:58:55 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 16:59:01 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 6136ms
+2026-09-02 16:59:01 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=3
+2026-09-02 16:59:01 INFO brokerage_assistant.generation: query='What happens if I fail to deliver securities by the pay-in deadline, and how is the settlement price determined in the resulting auction?' abstained=False confidence=high citation_count=3
+2026-09-02 17:00:02 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what identity documents are mandatory to open a trading account']
+2026-09-02 17:00:03 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What identity documents are mandatory to open a trading account?
+2026-09-02 17:00:03 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.748
+2026-09-02 17:00:03 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:00:08 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 4712ms
+2026-09-02 17:00:08 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 17:00:08 INFO brokerage_assistant.generation: query='What identity documents are mandatory to open a trading account?' abstained=False confidence=high citation_count=2
+2026-09-02 17:01:26 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['after how many months of no order activity is a trading account marked dormant account-opening and trading terms']
+2026-09-02 17:01:27 INFO brokerage_assistant.generation.generate: step 1/4 - query received: After how many months of no order activity is a trading account marked dormant?
+2026-09-02 17:01:27 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.283
+2026-09-02 17:01:27 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:01:29 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 2619ms
+2026-09-02 17:01:29 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:01:29 INFO brokerage_assistant.generation: query='After how many months of no order activity is a trading account marked dormant?' abstained=False confidence=high citation_count=1
+2026-09-02 17:03:51 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is required to reactivate a dormant account', 'does account reactivation restore suspended trading segments']
+2026-09-02 17:03:52 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?
+2026-09-02 17:03:52 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.821
+2026-09-02 17:03:52 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:04:17 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 24295ms
+2026-09-02 17:04:17 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:04:17 INFO brokerage_assistant.generation: query='What is required to reactivate a dormant account, and does reactivation also restore any trading segments that were suspended?' abstained=False confidence=high citation_count=1
+2026-09-02 17:06:30 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['authorized person or power of attorney trading on behalf of account holder account-opening and trading terms', 'delegating trade execution to another person trading authorization terms']
+2026-09-02 17:06:33 INFO brokerage_assistant.generation.generate: step 1/4 - query received: Can someone else place trades on my behalf?
+2026-09-02 17:06:33 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -0.182
+2026-09-02 17:06:33 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:07:50 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 77653ms
+2026-09-02 17:07:50 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:07:50 INFO brokerage_assistant.generation: query='Can someone else place trades on my behalf?' abstained=False confidence=high citation_count=1
+2026-09-02 17:09:22 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['Can I trade international stocks like US equities through my Northbridge Securities account']
+2026-09-02 17:09:23 INFO brokerage_assistant.generation.generate: step 1/4 - query received: Can I trade international stocks like US equities through my Northbridge Securities account?
+2026-09-02 17:09:23 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 1.622
+2026-09-02 17:09:23 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:09:26 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 2749ms
+2026-09-02 17:09:26 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=True confidence=none citation_count=0
+2026-09-02 17:09:26 INFO brokerage_assistant.generation: query='Can I trade international stocks like US equities through my Northbridge Securities account?' abstained=True confidence=none citation_count=0
+2026-09-02 17:11:26 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the brokerage rate and fee schedule for equity delivery trades']
+2026-09-02 17:11:27 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What brokerage rate applies to equity delivery trades?
+2026-09-02 17:11:27 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 5.659
+2026-09-02 17:11:27 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:11:30 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 3305ms
+2026-09-02 17:11:30 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:11:30 INFO brokerage_assistant.generation: query='What brokerage rate applies to equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 17:12:44 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the Securities Transaction Tax rate on equity delivery trades']
+2026-09-02 17:12:45 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the Securities Transaction Tax rate on equity delivery trades?
+2026-09-02 17:12:45 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.628
+2026-09-02 17:12:45 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:12:52 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 7488ms
+2026-09-02 17:12:52 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:12:52 INFO brokerage_assistant.generation: query='What is the Securities Transaction Tax rate on equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 17:14:06 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['what is the annual account maintenance charge', 'is the annual account maintenance charge ever waived']
+2026-09-02 17:14:07 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the annual account maintenance charge, and is it ever waived?
+2026-09-02 17:14:07 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 9.144
+2026-09-02 17:14:07 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:14:41 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 34473ms
+2026-09-02 17:14:41 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 17:14:41 INFO brokerage_assistant.generation: query='What is the annual account maintenance charge, and is it ever waived?' abstained=False confidence=high citation_count=2
+2026-09-02 17:15:55 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['How are capital gains on my stock trading profits taxed']
+2026-09-02 17:15:56 INFO brokerage_assistant.generation.generate: step 1/4 - query received: How are capital gains on my stock trading profits taxed?
+2026-09-02 17:15:56 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score -1.786
+2026-09-02 17:15:56 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.1-flash-lite) for generation
+2026-09-02 17:16:00 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 4304ms
+2026-09-02 17:16:00 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=True confidence=none citation_count=0
+2026-09-02 17:16:00 INFO brokerage_assistant.generation: query='How are capital gains on my stock trading profits taxed?' abstained=True confidence=none citation_count=0
+2026-09-02 17:43:22 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the settlement cycle for equity delivery trades?
+2026-09-02 17:43:24 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1386ms
+2026-09-02 17:43:24 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the settlement cycle for equity delivery trades']
+2026-09-02 17:43:53 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 6.067
+2026-09-02 17:43:53 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 17:44:16 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 23073ms
+2026-09-02 17:44:16 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 17:44:16 INFO brokerage_assistant.generation: query='What is the settlement cycle for equity delivery trades?' abstained=False confidence=high citation_count=1
+2026-09-02 18:10:00 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the base initial margin requirement for benchmark index futures positions?
+2026-09-02 18:10:07 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 7115ms
+2026-09-02 18:10:07 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['what is the base initial margin requirement for benchmark index futures positions in the futures and options policy']
+2026-09-02 18:10:27 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 7.553
+2026-09-02 18:10:27 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 18:10:29 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1836ms
+2026-09-02 18:10:30 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 18:10:30 INFO brokerage_assistant.generation: query='What is the base initial margin requirement for benchmark index futures positions?' abstained=False confidence=high citation_count=1
+2026-09-02 18:13:32 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the base initial margin requirement for benchmark index futures positions?
+2026-09-02 18:13:33 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1133ms
+2026-09-02 18:13:33 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['What is the base initial margin requirement for benchmark index futures positions']
+2026-09-02 18:13:38 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 7.553
+2026-09-02 18:13:38 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 18:13:39 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1033ms
+2026-09-02 18:13:39 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=1
+2026-09-02 18:13:39 INFO brokerage_assistant.generation: query='What is the base initial margin requirement for benchmark index futures positions?' abstained=False confidence=high citation_count=1
+2026-09-02 18:17:36 INFO brokerage_assistant.generation.generate: step 1/4 - query received: Can I trade international stocks like US equities through my Northbridge Securities account?
+2026-09-02 18:17:37 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 1306ms
+2026-09-02 18:17:37 INFO brokerage_assistant.retrieval.pipeline: query transformed into 1 sub-quer(y/ies): ['Can I trade international equities or US stocks through my Northbridge Securities account']
+2026-09-02 18:17:42 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 1.622
+2026-09-02 18:17:42 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 18:17:43 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1030ms
+2026-09-02 18:17:43 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=True confidence=none citation_count=0
+2026-09-02 18:17:43 INFO brokerage_assistant.generation: query='Can I trade international stocks like US equities through my Northbridge Securities account?' abstained=True confidence=none citation_count=0
+2026-09-02 18:19:21 INFO brokerage_assistant.generation.generate: step 1/4 - query received: What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?
+2026-09-02 18:19:21 INFO brokerage_assistant.retrieval.query_transform: query-transform call completed in 714ms
+2026-09-02 18:19:21 INFO brokerage_assistant.retrieval.pipeline: query transformed into 2 sub-quer(y/ies): ['What is the maximum validity period for a Good-Till-Date order in the exchange rulebook', 'What happens to a resting Good-Till-Date order if the underlying security undergoes a corporate action before it fills']
+2026-09-02 18:19:24 INFO brokerage_assistant.generation.generate: step 2/4 - retrieval complete: 5 candidate(s), top score 3.110
+2026-09-02 18:19:24 INFO brokerage_assistant.generation.generate: step 3/4 - calling Gemini (gemini-3.5-flash-lite) for generation
+2026-09-02 18:19:25 INFO brokerage_assistant.generation.generate: step 3/4 - generation call completed in 1085ms
+2026-09-02 18:19:25 INFO brokerage_assistant.generation.generate: step 4/4 - done: abstained=False confidence=high citation_count=2
+2026-09-02 18:19:25 INFO brokerage_assistant.generation: query='What is the maximum validity period for a Good-Till-Date order, and what happens to a resting GTD order if the underlying security undergoes a corporate action before it fills?' abstained=False confidence=high citation_count=2
