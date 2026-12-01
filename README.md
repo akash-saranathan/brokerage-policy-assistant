@@ -138,11 +138,15 @@ Full detail is in [`eval/reports/run1_gemini-3.5-flash-lite.md`](eval/reports/ru
 
 ## Example Output
 
-Question: *"What is the base initial margin requirement for benchmark index futures positions?"*
+**Grounded answer.** Question: *"What is the base initial margin requirement for benchmark index futures positions?"*
+The answer is structured and cites one clause, `MFO-01.1`, and it reports a threshold of 12% of contract value. Every field is taken directly from the retrieved clause.
 
-The assistant answers from the margin policy and cites the clause it relied on, rather than stating a figure from memory. The captured screenshot and the question behind it are documented in [`docs/screenshots/snippets.md`](docs/screenshots/snippets.md), together with an abstention example and a multi-part question.
+**Abstention.** Question: *"Can I trade international stocks like US equities through my Northbridge Securities account?"*
+The corpus covers only domestic equity, F&O, and currency derivatives, so the assistant declines instead of guessing.
 
-Full committed samples live in [`eval/samples/`](eval/samples/): a grounded answer with citations and an abstention.
+**Multi-part question.** A single question about Good-Till-Date order validity and corporate actions returns one answer with two citations.
+
+The screenshots and the reasoning behind each example are in [`docs/screenshots/snippets.md`](docs/screenshots/snippets.md). Committed text samples are in [`eval/samples/`](eval/samples/).
 
 ## Tech Stack
 
