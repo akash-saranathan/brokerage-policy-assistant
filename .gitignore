@@ -12,8 +12,14 @@ dist/
 venv/
 env/
 
-# Environment / secrets
+# Environment / secrets (never commit real keys; .env.example is the committed template)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+.streamlit/secrets.toml
 
 # Test / lint / type-check caches
 .pytest_cache/
@@ -21,6 +27,9 @@ env/
 .coverage
 htmlcov/
 .mypy_cache/
+
+# Private / not for publication
+docs/ref-doc.md
 
 # Editors / OS
 .vscode/

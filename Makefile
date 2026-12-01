@@ -15,7 +15,7 @@ query:
 eval:
 	python eval/run_eval.py --model $(or $(MODEL),gemini-3.5-flash-lite) --judge $(or $(JUDGE),gemini-3.1-flash-lite)
 
-# Manual-testing chat UI, pulled forward from Phase 5 (see docs/PLAN.md).
+# Manual-testing chat UI (requires the `ui` extra: pip install -e ".[ui]").
 ui:
 	streamlit run app/streamlit_app.py
 

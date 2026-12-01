@@ -20,7 +20,7 @@ This was a deliberate choice over two alternatives considered:
 
 Cross-judging (each model judged by the *other*) avoids self-evaluation bias while splitting the judge-call load across both models' quota pools, at the cost of judge identity being fully correlated with which system is under test in each run. This trade-off is made concrete in the *judge-swap comparison* below: running the same 22 questions through both judge assignments (by design, not as an afterthought) let us directly measure how much of each score is attributable to the judge rather than the generation model, rather than merely assuming it.
 
-`specs/acceptance-criteria.md`'s AC-10 originally specified "judged by a fixed Gemini Flash judge" — that clause was written into the spec during Phase 1, beyond what the assignment brief (`docs/ref-doc.md`) actually requires (the brief only specifies "judge LLM = Gemini," not a single shared judge). The clause was removed to match this run's methodology; nothing here conflicts with the brief itself.
+`specs/acceptance-criteria.md`'s AC-10 originally specified "judged by a fixed Gemini Flash judge" — that clause was written into the spec during Phase 1, beyond what the original assignment brief actually requires (the brief only specifies "judge LLM = Gemini," not a single shared judge). The clause was removed to match this run's methodology; nothing here conflicts with the brief itself.
 
 ## RAGAS metrics, side by side
 

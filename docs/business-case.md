@@ -1,6 +1,6 @@
 # Business Case: Brokerage Rules & Trading Policy Assistant
 
-This document describes the solution built in this repository. It is not the assignment brief — the original problem statement is kept separately at [`docs/ref-doc.md`](ref-doc.md) for reference only and is excluded from graded evidence.
+This document describes the solution built in this repository. It is not the assignment brief — the original problem statement (the assignment brief) is not included in this repository.
 
 ## Problem
 

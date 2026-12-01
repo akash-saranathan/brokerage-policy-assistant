@@ -1,6 +1,6 @@
 # Acceptance Criteria
 
-Testable form of AC-01 through AC-10 (see `docs/ref-doc.md` Section 5.1 for the source requirements). Each criterion is referenced by its AC-NN id in at least one test (`tests/`) or eval-set entry (`eval/golden_set.json`), per the AC-Traceability Rule.
+Testable form of AC-01 through AC-10 (derived from the original assignment brief, which is not included in this repository). Each criterion is referenced by its AC-NN id in at least one test (`tests/`) or eval-set entry (`eval/golden_set.json`), per the AC-Traceability Rule.
 
 ## AC-01 — Idempotent corpus ingestion
 

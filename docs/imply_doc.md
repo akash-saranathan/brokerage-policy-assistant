@@ -44,7 +44,7 @@ Each document is a Markdown file with a small metadata header and 4-8 numbered "
 
 ### 2. Why each piece exists
 
-**Why a fresh `business-case.md` instead of reusing the assignment brief?** The brief (`docs/ref-doc.md`) describes what any student's submission should cover in general. `business-case.md` describes what *this specific repo* actually does — its own corpus, its own guardrail wording, its own success metrics. Keeping them separate means the graded doc reflects the real build, not a copy-paste of the instructions.
+**Why a fresh `business-case.md` instead of reusing the assignment brief?** The assignment brief (not included in this repository) describes what any student's submission should cover in general. `business-case.md` describes what *this specific repo* actually does — its own corpus, its own guardrail wording, its own success metrics. Keeping them separate means the graded doc reflects the real build, not a copy-paste of the instructions.
 
 **Why a separate `guardrail-policy.md` from the prompt that will eventually go into the AI model (built in Phase 3)?** A policy document is something a human (or a grader) can read and audit without needing to run any code. The prompt is how that policy gets *enforced* at runtime. Keeping them as two separate things means you can check "does the written policy make sense?" independently of "does the code actually implement it correctly?"
 

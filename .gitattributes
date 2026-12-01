@@ -1,0 +1,8 @@
+# Normalize line endings to LF in the repo; checkouts follow the local platform.
+* text=auto eol=lf
+
+# Binary artifacts - never line-ending-convert or diff as text.
+*.png binary
+*.bin binary
+*.sqlite3 binary
+*.parquet binary
