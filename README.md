@@ -201,9 +201,11 @@ Full committed samples live in [`eval/samples/`](eval/samples/): a grounded answ
 - **Python 3.11 or newer**
 - A **Google Gemini API key** from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Only query transformation, generation, and evaluation need it. Local embedding and retrieval make no API calls.
 
-### 1. Install
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/akash-saranathan/brokerage-policy-assistant.git
+cd brokerage-policy-assistant
 python -m venv .venv
 .venv\Scripts\activate            # Windows
 # source .venv/bin/activate       # macOS / Linux
@@ -280,7 +282,7 @@ The `min_rerank_score` threshold is a conservative starting point and has not be
 make test
 ```
 
-The pytest suite lives in `tests/` and mirrors the `src/` layout, covering chunking, configuration, fusion, ingestion, generation, query transformation, retrieval, and schemas. Each acceptance criterion in [`specs/acceptance-criteria.md`](specs/acceptance-criteria.md) is referenced by at least one test or golden-set entry.
+The pytest suite lives in `tests/` and mirrors the `src/` layout, covering chunking, configuration, fusion, ingestion, generation, query transformation, retrieval, and schemas. Acceptance criteria in [`specs/acceptance-criteria.md`](specs/acceptance-criteria.md) are traced to the test suite (AC-01 to AC-07), the golden set (AC-02, AC-05 to AC-08), and the evaluation harness and committed reports (AC-08 to AC-10).
 
 ## Guardrails & Responsible Use
 
